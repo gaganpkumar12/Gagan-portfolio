@@ -12,6 +12,18 @@ export const metadata: Metadata = {
   },
   description:
     "Gagan p kumar, web developer. Creating intuitive, visually stunning and highly functional web applications.",
+  icons: {
+    icon: [
+      {
+        url: "/imgs/logos/Favicon-G.svg",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/imgs/logos/Favicon-G-white.svg",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
