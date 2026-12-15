@@ -31,7 +31,7 @@ export default function HeroOrbit() {
           <span className="orbit-track" aria-hidden="true" />
           <div className="orbit-portrait">
             <Image
-              src="/imgs/portfolio/gagan-orbit-portrait.webp"
+              src="/imgs/portfolio/gagan-studio-portrait.webp"
               alt={`Portrait of ${profile.name}`}
               preload
               fill
