@@ -7,9 +7,9 @@ export default function HomePage() {
   return (
     <main id="main-content" className="site-shell">
       <HeroSection />
+      <Skills />
       <ExperienceSection />
       <ProjectsSection />
-      <Skills />
     </main>
   );
 }
