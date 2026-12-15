@@ -65,6 +65,7 @@
 }
 
 .hero-social-links {
+  --hanger-link-size: 42px;
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -74,17 +75,19 @@
 .hero-hanger {
   position: absolute;
   top: var(--hanger-top, 49%);
-  bottom: -42px;
+  bottom: calc(-1 * (var(--hanger-link-size) + 6px));
   left: var(--hanger-left, var(--hanger-fallback));
   width: 1px;
+  transform: rotate(var(--hanger-angle, 0deg));
+  transform-origin: center top;
 }
 
-.hero-hanger-github { --hanger-fallback: 13%; }
-.hero-hanger-linkedin { --hanger-fallback: 87%; }
+.hero-hanger-github { --hanger-fallback: 13%; --hanger-glow: #a6c76e; }
+.hero-hanger-linkedin { --hanger-fallback: 87%; --hanger-glow: #7eade3; }
 
 .hero-hanger::before {
   position: absolute;
-  inset: 0 0 35px;
+  inset: 0 0 calc(var(--hanger-link-size) - 1px);
   background: repeating-linear-gradient(to bottom, var(--hero-accent) 0 3px, transparent 3px 6px);
   opacity: .42;
   content: "";
@@ -109,18 +112,23 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--hanger-link-size);
+  height: var(--hanger-link-size);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 7px 15px -10px #1c211b80;
+  box-shadow: 0 7px 15px -10px #1c211b80, 0 0 14px color-mix(in srgb, var(--hanger-glow) 25%, transparent);
   transform: translateX(-50%);
+  transition: box-shadow .2s ease, border-color .2s ease, color .2s ease;
   pointer-events: auto;
 }
 
-.hero-social-link:hover { border-color: var(--accent); color: var(--accent); }
+.hero-social-link:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 7px 15px -10px #1c211b80, 0 0 20px color-mix(in srgb, var(--hanger-glow) 42%, transparent);
+}
 .hero-social-link::before {
   position: absolute;
   top: -4px;
@@ -398,5 +406,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-hanger { transform: none; }
   .orbit-pause-input, .orbit-pause { display: none; }
 }
