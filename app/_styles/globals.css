@@ -7,7 +7,7 @@
   --line: #e4e0d8;
   --accent: #4c650d;
   --signal: #bdea5d;
-  --hero-italic: #485c2a;
+  --hero-accent: #485c2a;
   --font-display: "Space Grotesk Variable", sans-serif;
   --font-body: "Manrope Variable", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -22,7 +22,7 @@
   --muted: #b5beaa;
   --line: #3b4636;
   --accent: #c0ed69;
-  --hero-italic: #c4d6a8;
+  --hero-accent: #c4d6a8;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -128,7 +128,7 @@ svg { flex: none; }
   height: 36px;
 }
 .theme-toggle:hover { background: var(--surface); }
-.header-resume:hover { background: var(--hero-italic); }
+.header-resume:hover { background: var(--hero-accent); }
 .theme-sun, .dark .theme-moon { display: none; }
 .dark .theme-sun { display: block; }
 

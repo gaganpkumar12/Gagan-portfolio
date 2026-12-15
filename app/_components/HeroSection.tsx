@@ -1,8 +1,6 @@
 import { ArrowRight, Download, Github, Linkedin, MapPin } from "lucide-react";
 import { profile } from "../_lib/constants";
 import HeroOrbit from "./HeroOrbit";
-import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource-variable/newsreader/standard-italic.css";
 import "../_styles/hero.css";
 
 export default function HeroSection() {
@@ -10,7 +8,7 @@ export default function HeroSection() {
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-role">Software Engineer</p>
-        <h1 id="hero-title">{profile.name} <em>Backend &amp; Cloud</em></h1>
+        <h1 id="hero-title">{profile.name} <span className="hero-specialty">Backend &amp; Cloud</span></h1>
         <p className="hero-summary">
           I build backend systems and cloud infrastructure with a focus on correctness, recovery, and safe releases.
         </p>

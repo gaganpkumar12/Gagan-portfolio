@@ -10,16 +10,14 @@
 .hero-role { margin-bottom: 19px; }
 
 .hero h1 {
-  font: 530 clamp(3.1rem, 7.2vw, 6.65rem)/.87 "Newsreader Variable", Georgia, serif;
+  font: 800 clamp(3rem, 6.8vw, 6.35rem)/.97 var(--font-body);
   letter-spacing: -.063em;
-  font-optical-sizing: auto;
 }
 
-.hero h1 em {
+.hero-specialty {
   display: block;
-  margin-top: .115em;
-  font-weight: 420;
-  color: var(--hero-italic);
+  margin-top: .085em;
+  color: var(--hero-accent);
 }
 
 .hero-summary {
@@ -48,7 +46,7 @@
   background: var(--ink);
   box-shadow: 0 9px 20px -14px var(--ink);
 }
-.hero-primary:hover { background: var(--hero-italic); }
+.hero-primary:hover { background: var(--hero-accent); }
 .hero-secondary { border-color: var(--line); background: var(--surface); }
 .hero-secondary:hover { border-color: var(--accent); }
 
@@ -187,8 +185,8 @@
 .orbit-feature-arrow { position: absolute; top: 17px; right: 15px; color: var(--muted); }
 .orbit-feature-title { margin-top: 4px; max-width: 12ch; font-size: .91rem; font-weight: 800; line-height: 1.2; }
 .orbit-feature-value {
-  color: var(--hero-italic);
-  font: 540 1.95rem/.95 "Newsreader Variable", Georgia, serif;
+  color: var(--hero-accent);
+  font: 800 1.75rem/1 var(--font-body);
   letter-spacing: -.045em;
 }
 .orbit-feature-context { font-size: .72rem; color: var(--muted); line-height: 1.35; }
@@ -238,7 +236,7 @@
 }
 
 @media (max-width: 600px) {
-  .hero h1 { font-size: clamp(2.55rem, 10.5vw, 3.95rem); }
+  .hero h1 { font-size: clamp(2.1rem, 9.3vw, 3.65rem); }
   .hero-role { margin-bottom: 15px; }
   .hero-summary { margin-top: 15px; font-size: .91rem; }
   .hero-orbit {
