@@ -1,39 +1,29 @@
 {
-  "name": "portfolio-website",
+  "name": "gagan-portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=20.9.0" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "frame": "^1.0.0-alpha.2",
-    "framer-motion": "^11.18.2",
-    "install": "^0.13.0",
-    "lucide": "^0.475.0",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
     "lucide-react": "^0.436.0",
-    "mini-svg-data-uri": "^1.4.4",
-    "motion": "^12.4.0",
-    "next": "^14.2.13",
-    "next-share": "^0.27.0",
-    "next-themes": "^0.3.0",
-    "npm": "^11.1.0",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-intersection-observer": "^9.13.1",
-    "tailwind-merge": "^2.6.0"
+    "next": "16.5.1",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.6",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
     "typescript": "^5"
   }
 }

@@ -1,112 +1,21 @@
-import Link from "next/link";
-import { BackgroundBeams } from "./ui/BackgroundBeams";
-import ShinyButton from "./ui/ShinyButton";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "../_lib/constants";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div
-      className="flex flex-col justify-center antialiased relative border border-dark-300 rounded-xl mb-5"
-      id="contact"
-    >
-      <div>
-        <div className="space-y-8 p-10">
-          <h1 className="text-5xl font-bold max-w-2xl leading-[110%] relative z-10">
-            Like what you see? Reach out{" "}
-            <Link
-              href="mailto:gaganpkumar12@gmail.com"
-              className="text-primary hover:text-primary/80 border-b-2 border-primary hover:border-primary/80 transition-colors duration-200"
-            >
-              via email
-            </Link>{" "}
-            to collaborate!
-          </h1>
-
-          <ShinyButton>
-            <Link href="mailto:gaganpkumar12@gmail.com">Schedule call</Link>
-          </ShinyButton>
+    <footer className="site-footer site-shell" id="contact" aria-labelledby="contact-title">
+      <div className="footer-panel">
+        <div>
+          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <a className="footer-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={21} /></a>
         </div>
-
-        <div className="mt-16 p-10 border-t border-dark-200 dark:border-white/10 flex flex-col md:flex-row justify-between gap-10 md:gap-0">
-          <div className="space-y-2.5">
-            <h3 className="text-xl font-bold relative z-10">
-              GAGAN P KUMAR
-            </h3>
-            <p className="text-dark-200/70 dark:text-stone-200/70 relative z-10">
-              &copy; 2025 | All rights reserved.
-            </p>
-          </div>
-
-          <div className="flex justify-between gap-0 sm:gap-16">
-            <ul className="space-y-2.5 relative z-10 text-sm sm:text-base">
-              <li className="text-base sm:text-lg font-semibold">Navigate</li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="/">Home</Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="#work">Work</Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="#about">About</Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="#contact">Contact</Link>
-              </li>
-            </ul>
-
-            <ul className="space-y-2.5 relative z-10 text-sm sm:text-base">
-              <li className="text-lg font-semibold">Projects</li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link
-                  href="/"
-                  
-                >
-                  Shoptidy
-                </Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link
-                  href="/"
-                  
-                >
-                  SocialSphere
-                </Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link
-                  href="/"
-                  target="_blank"
-                >
-                  NextCut
-                </Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="/">NextFood</Link>
-              </li>
-            </ul>
-
-            <ul className="space-y-2.5 relative z-10 text-sm sm:text-base">
-              <li className="text-lg font-semibold">Socials</li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link
-                  href="https://www.linkedin.com/in/gaganpkumar/"
-                  target="_blank"
-                >
-                  LinkedIn
-                </Link>
-              </li>
-              <li className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white">
-                <Link href="https://github.com/gaganpkumar12" target="_blank">
-                  Github
-                </Link>
-              </li>
-              
-            </ul>
-          </div>
-        </div>
+        <ul className="footer-links">
+          <li><a href={profile.github}>GitHub <ArrowUpRight size={16} /></a></li>
+          <li><a href={profile.linkedin}>LinkedIn <ArrowUpRight size={16} /></a></li>
+          <li><a href={profile.resume} download>Résumé <ArrowUpRight size={16} /></a></li>
+        </ul>
       </div>
-      <BackgroundBeams className="hidden sm:flex" />
-    </div>
+      <p className="footer-signature">{profile.name} <span>·</span> {profile.location}</p>
+    </footer>
   );
-};
-
-export default Footer;
+}

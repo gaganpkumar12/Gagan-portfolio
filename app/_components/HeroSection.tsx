@@ -1,70 +1,35 @@
-import { ChevronRight, Download, Github, Linkedin } from "lucide-react";
-import ShinyButton from "./ui/ShinyButton";
-import { tooltipItems } from "../_lib/constants";
-import Link from "next/link";
-import { TextGenerateEffect } from "./ui/TextGenerate";
-import { Spotlight } from "./ui/Spotlight";
-import { div } from "framer-motion/client";
-import SocialIcons from "./SocialIcons";
+import Image from "next/image";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
+import { profile } from "../_lib/constants";
 
-const HeroSection = () => {
+export default function HeroSection() {
   return (
-
-      
-    <div>
-      <div className="h-screen w-full dark:bg-dark-100 bg-white dark:bg-grid-white/[0.04] bg-grid-black/[0.06] flex items-center justify-center absolute top-0 left-0">
-        {/* Radial gradient for the container to give a faded look */}
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-dark-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-      </div>
-      
-
-      <div
-        className="pb-20 pt-36 sm:p-0 sm:min-h-screen flex flex-col items-center justify-center relative"
-        id="#home"
-      >
-        <div className="flex flex-col justify-center items-center relative z-10 text-center">
-          <p className="uppercase font-bold text-sm tracking-widest">
-            Based In India
-          </p>
-          <TextGenerateEffect
-            words="Quality Design & Web Development Synergy"
-            className="text-[40px] md:text-6xl lg:text-7xl font-bold text-center max-w-5xl leading-snug tracking-wide"
-          />
-          <p className="pt-5 pb-8 text-sm sm:text-base md:text-lg text-dark-200 dark:text-stone-200/70">
-            Hi, I&apos;m Gagan, I create intuitive, visually stunning and
-            highly functional web applications.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <ShinyButton icon={<ChevronRight />}>
-              <Link href="#work">See My Work</Link>
-            </ShinyButton>
-            
-
-            <a
-              href="/resume/CV_en.pdf"
-              download
-              className="flex items-center gap-2.5 group"
-            >
-              <Download className="text-primary" />
-              <span className="group-hover:text-white/70 transition-colors duration-200 font-semibold">
-                Download CV
-              </span>
-            </a>
-            
-
-          </div>
-          
+    <section className="hero" id="home" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow hero-role"><span className="signal" /> Software Engineer · Backend &amp; Cloud</p>
+        <h1 id="hero-title">Gagan<br />Prasanna<span>.</span></h1>
+        <p className="hero-summary">
+          I build backend systems and cloud infrastructure with a focus on correctness, recovery, and safe releases.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#work">
+            Explore my work <ArrowDownRight size={18} />
+          </a>
+          <a className="button button-outline" href={profile.resume} download>
+            Download résumé <ArrowUpRight size={17} />
+          </a>
         </div>
-        <div className="justify-center pt-6 ">
-
-        <SocialIcons />
-
+        <div className="hero-meta">
+          <span className="location"><MapPin size={16} aria-hidden="true" /> {profile.location}</span>
+          <a href={profile.github} aria-label="GitHub profile"><Github size={18} aria-hidden="true" /></a>
+          <a href={profile.linkedin} aria-label="LinkedIn profile"><Linkedin size={18} aria-hidden="true" /></a>
         </div>
-        
       </div>
-      
-    </div>
+      <div className="hero-art" aria-hidden="true">
+        <Image src="/imgs/portfolio/hero-hardware.webp" alt="" fill preload sizes="(max-width: 780px) calc(100vw - 40px), (max-width: 1200px) 45vw, 530px" />
+        <span className="hero-crosshair hero-crosshair-top" />
+        <span className="hero-crosshair hero-crosshair-bottom" />
+      </div>
+    </section>
   );
-};
-
-export default HeroSection;
+}

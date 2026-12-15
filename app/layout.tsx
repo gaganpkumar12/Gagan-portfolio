@@ -1,48 +1,35 @@
-import "@/app/_styles/globals.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/space-grotesk";
+import "./_styles/globals.css";
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
-import { ThemeProvider } from "./_components/ThemeProvider";
-
-const raleway = Raleway({ subsets: ["latin"] });
+import { ThemeProvider } from "next-themes";
+import SiteHeader from "./_components/SiteHeader";
+import Footer from "./_components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.gaganpkumar.me"),
   title: {
-    template: "Gagan - %s",
-    default: "Gagan - Skilled Web Developer",
+    template: "%s | Gagan Prasanna",
+    default: "Gagan Prasanna | Backend & Cloud Software Engineer",
   },
-  description:
-    "Gagan p kumar, web developer. Creating intuitive, visually stunning and highly functional web applications.",
+  description: "Gagan Prasanna builds backend systems and cloud infrastructure. Explore case studies in payment reconciliation, AI infrastructure, and Kubernetes progressive delivery.",
   icons: {
     icon: [
-      {
-        url: "/imgs/logos/Favicon-G.svg",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/imgs/logos/Favicon-G-white.svg",
-        media: "(prefers-color-scheme: dark)",
-      },
+      { url: "/imgs/logos/Favicon-G.svg", media: "(prefers-color-scheme: light)" },
+      { url: "/imgs/logos/Favicon-G-white.svg", media: "(prefers-color-scheme: dark)" },
     ],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${raleway.className} antialiased bg-white dark:bg-dark-100 text-dark-200 dark:text-stone-200`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <SiteHeader />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
