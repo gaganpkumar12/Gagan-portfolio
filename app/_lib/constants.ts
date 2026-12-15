@@ -8,6 +8,9 @@ export const profile = {
 };
 
 export const experience = {
+  href: "/experience/clean-fanatics",
+  startDate: "2025-11",
+  startLabel: "Nov 2025",
   company: "Clean Fanatics Private Limited",
   role: "Software Engineer",
   focus: "Web, Mobile & Integrations",
