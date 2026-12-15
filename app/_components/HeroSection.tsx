@@ -10,7 +10,7 @@ export default function HeroSection() {
         <p className="eyebrow hero-role">Software Engineer</p>
         <h1 id="hero-title">{profile.name} <span className="hero-specialty">Backend &amp; Cloud</span></h1>
         <p className="hero-summary">
-          I build backend systems and cloud infrastructure with a focus on correctness, recovery, and safe releases.
+          I build reliable backend systems, cloud infrastructure, and safe release workflows.
         </p>
         <div className="hero-actions">
           <a className="button hero-primary" href="#work">
