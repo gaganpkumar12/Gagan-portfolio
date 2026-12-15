@@ -1,172 +1,137 @@
-export const techCardsItems = [
-  {
-    name: "Figma",
-    description: "Design Tool",
-    imageUrl: "/imgs/logos/figma-logo.svg",
-    bgColor: "bg-[#0ACF83]/20",
-  },
-  {
-    name: "TypeScript",
-    description: "JavaScript but better",
-    imageUrl: "/imgs/logos/typescript.svg",
-    bgColor: "bg-[#3178C6]/20",
-  },
-  {
-    name: "React",
-    description: "JavaScript Library",
-    imageUrl: "/imgs/logos/react.svg",
-    bgColor: "bg-[#61DAFB]/20",
-  },
-  {
-    name: "NextJS",
-    description: "React framework",
-    imageUrl: "/imgs/logos/nextjs.svg",
-    bgColor: "bg-dark-200/10 dark:bg-white/10",
-  },
-  {
-    name: "Tailwind",
-    description: "CSS framework",
-    imageUrl: "/imgs/logos/tailwind.svg",
-    bgColor: "bg-[#0EA5E9]/20",
-  },
-  {
-    name: "Git",
-    description: "Version control",
-    imageUrl: "/imgs/logos/git.svg",
-    bgColor: "bg-[#F1502F]/20",
-  },
-  {
-    name: "Supabase",
-    description: "Backend tool",
-    imageUrl: "/imgs/logos/supabase.svg",
-    bgColor: "bg-[#3ECF8E]/20",
-  },
-  {
-    name: "Appwrite",
-    description: "Backend tool",
-    imageUrl: "/imgs/logos/appwrite.svg",
-    bgColor: "bg-[#F02D65]/20",
-  },
+export const profile = {
+  name: "Gagan Prasanna",
+  location: "Bengaluru, India",
+  email: "gaganpkumarprof@gmail.com",
+  github: "https://github.com/gaganpkumar12",
+  linkedin: "https://www.linkedin.com/in/gaganpkumar/",
+  resume: "/resume/Gagan-Prasanna-Resume.pdf",
+};
+
+export const experience = {
+  company: "Clean Fanatics Private Limited",
+  role: "Software Engineer",
+  focus: "Web, Mobile & Integrations",
+  location: "Bengaluru, India",
+  summary:
+    "I build and maintain the API integrations behind booking, checkout, payments, and customer accounts, and connect the tools used by staff, partners, administrators, and inspectors.",
+  highlights: [
+    "Kept installed mobile app versions compatible through additive API contracts and server-side feature gates.",
+    "Maintained deployment configuration, automated verification, and regression coverage. Improved recovery states and used caching and deferred loading to make account and catalogue workflows more resilient.",
+    "Worked with product, operations, data, and integration teams and trained both staff and external partners on new workflows.",
+  ],
+  stats: [
+    { value: "429", label: "Website bookings in an audited week" },
+    { value: "5", label: "REST-integrated product surfaces" },
+    { value: "93.3%", label: "Of 345 direct website changes accompanied by tests" },
+  ],
+  stack: ["TypeScript", "React", "Next.js", "React Native", "Expo", "Node.js", "Convex"],
+};
+
+export const skillGroups = [
+  { title: "Backend & data", skills: ["Java", "Rust", "Node.js", "REST", "PostgreSQL", "DynamoDB", "Kafka", "Convex"] },
+  { title: "Cloud & delivery", skills: ["AWS", "Kubernetes", "Docker", "Argo Rollouts", "Argo CD", "Terraform", "CI/CD"] },
+  { title: "Product & quality", skills: ["TypeScript", "React", "Next.js", "React Native", "Contract testing", "Integration testing"] },
 ];
 
-export const portfolioProjects = [
-  {
-    id: "shoptidy",
-    heading: "Shoptidy",
-    subheading: "a modern e-commerce website",
-    description:
-      "A modern website with all ecommerce functionalities. It includes features like product browsing, shopping cart, user authentication, ordering a product... The application is developed with react + typescript for frontend part, and Supabase as backend.",
-    imageUrl: "/imgs/projects/portfolio-mockup2.png",
-    techStack: [
-      "TypeScript",
-      "React",
-      "Redux",
-      "Supabase",
-      "TailwindCSS",
-      "shadcn/ui",
-    ],
-    // liveDemoUrl: "https://shoptidy.vercel.app",
-    // sourceCodeUrl: "https://github.com/andrijaweb/ecommerce-app",
-  },
-  {
-    id: "socialsphere",
-    heading: "SocialSphere",
-    subheading: "connect with your friends online",
-    description:
-      "Beautifully designed social media application with all functionalities of modern social app. Users can create, edit, and delete posts, as well as explore posts from others. The app features profile management where users can view and edit their profiles, and also save posts for later.",
-    imageUrl: "/imgs/projects/portfolio-mockup1.png",
-    techStack: [
-      "JavaScript",
-      "React",
-      "CRUD",
-      "Appwrite",
-      "TailwindCSS",
-      "TanStack",
-    ],
-    // liveDemoUrl: "https://socialspherenetwork.vercel.app",
-    // sourceCodeUrl: "https://github.com/andrijaweb/socialmedia-reactapp",
-  },
-  {
-    id: "nextcut",
-    heading: "NextCut",
-    subheading: "a fresh cut in a few clicks",
-    description:
-      "A responsive web application designed to schedule and manage barber appointments. Potentional customers can create their account and schedule a new haircut. There is clearly defined period of time that is awailable for bookings. Admin have information about all appointments on dashboard page, and he is able to manage them in few clicks.",
-    imageUrl: "/imgs/projects/portfolio-mockup3.jpg",
-    techStack: [
-      "TypeScript",
-      "NextJS",
-      "Appwrite",
-      "TailwindCSS",
-      "Advanced forms",
-    ],
-    // liveDemoUrl: "https://nextcut.vercel.app",
-    // sourceCodeUrl: "https://github.com/andrijaweb/nextCut-app",
-  },
-];
+type Fact = { value: string; label: string };
 
-export const tooltipItems = [
-  {
-    id: 1,
-    name: "Bogdan Aleksic",
-    designation: "Great job!",
-    image: "/imgs/avatars/bogdan.svg",
-  },
-  {
-    id: 2,
-    name: "Djordje Djurovic",
-    designation: "Incredibly responsible",
-    image: "/imgs/avatars/djordje.jpeg",
-  },
-  {
-    id: 3,
-    name: "Anthony Sean",
-    designation: "Highly recommended!",
-    image: "/imgs/avatars/Anthony.jpg",
-  },
-  {
-    id: 4,
-    name: "Alex Finn",
-    designation: "Enjoyable experience.",
-    image: "/imgs/avatars/Alex.jpg",
-  },
-];
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+  theme: "ledger" | "gateway" | "release";
+  premise: string;
+  summary: string;
+  repository: string;
+  stack: string[];
+  metric: Fact;
+  flow: string[];
+  design: string;
+  checks: { title: string; description: string }[];
+  scope: string;
+};
 
-export const testimonialItems = [
+export const portfolioProjects: Project[] = [
   {
-    id: 1,
-    stars: 5,
-    name: "Alex Finn",
-    proffesion: "Lead Web Designer at knots.io",
-    description:
-      "“Working with Andrija was a very smooth experience from start to finish.  He not only brings strong technical skills to front-end development, but his attention to detail and commitment to delivering pixel-perfect  designs made a huge difference in our project. He is enthusiastic in  suggesting improvements. Always ready to answer questions or provide  updates. If you're looking for a reliable developer who brings  creativity and efficiency to the table, Andrija is the right person!”",
-    image: "/imgs/avatars/Alex.jpg",
+    id: "settlement-reconciliation",
+    repository: `${profile.github}/settlement-reconciliation`,
+    title: "Settlement Reconciliation",
+    category: "Payments infrastructure",
+    theme: "ledger",
+    premise: "Where did the missing dollar go?",
+    summary:
+      "A settlement ledger that traces bank deposits back to the original evidence and keeps the books balanced through late receipts, duplicate deliveries, and worker crashes.",
+    stack: ["Java 21", "PostgreSQL", "Kafka"],
+    metric: { value: "100,000", label: "deliveries checked against a SQL oracle" },
+    flow: ["Raw receipts", "Balanced ledger", "Kafka outbox", "Reporting"],
+    design:
+      "Payment, processor, and bank records go into a checksummed archive. PostgreSQL enforces balanced, append-only journals. A transactional outbox publishes changes to Kafka, and a reporting inbox deduplicates deliveries before updating versioned explanations.",
+    checks: [
+      {
+        title: "Trace a $1 shortfall",
+        description: "A $26 bank receipt fell $1 short of an expected $27 payout leg. A later $1 receipt closed the gap while preserving the original receipt and historical explanation.",
+      },
+      {
+        title: "Replay against an independent oracle",
+        description: "The local 100,000-delivery replay reconciled to 85,000 unique records and 59,988 journals with zero duplicate postings or imbalances. Re-importing the dataset left the journals unchanged.",
+      },
+      {
+        title: "Recover without blocking the queue",
+        description: "A corrupt archive moved a partially processed import into a blocked state and let the next import run. After checksum verification, the operator resumed at the saved cursor and posted the remaining row once.",
+      },
+    ],
+    scope: "Verification used simulated settlement data, native PostgreSQL, and a local Kafka broker. Live AWS and fleet-scale qualification remain pending.",
   },
   {
-    id: 2,
-    stars: 5,
-    name: "Djordje Djurovic",
-    proffesion: "CEO at DigitalityLab",
-    description:
-      "“Andrija is an outstanding frontend specialist and presents consistently high level of work. During our work together, he has demonstrated extraordinary skills in simplifying complex ideas into clean, functional, and visually appealing designs. His communication is to the point and time management is perfect, even for the most pressing deadlines. I would highly recommend him to any company looking to bring on a frontend developer with strong technical skills and an keen eye for design.”",
-    image: "/imgs/avatars/djordje.jpeg",
+    id: "rust-inference-gateway",
+    repository: `${profile.github}/rust-inference-gateway`,
+    title: "Rust Inference Gateway",
+    category: "AI infrastructure",
+    theme: "gateway",
+    premise: "Who pays when inference times out?",
+    summary:
+      "A multi-tenant gateway that enforces inference budgets and concurrency across replicas and settles an unresolved provider charge after a crash.",
+    stack: ["Rust", "Axum", "DynamoDB"],
+    metric: { value: "2 of 100", label: "racing calls funded and dispatched" },
+    flow: ["Tenant request", "Durable hold", "Provider call", "Reconciler"],
+    design:
+      "A conditional DynamoDB transaction reserves credits and a physical-call slot. The provider gets one dispatch per attempt. A separate reconciler uses trusted completion evidence to settle usage, release capacity, and record the canonical result.",
+    checks: [
+      {
+        title: "Bound a cross-replica race",
+        description: "In a 100-request race across two gateway processes, exactly two attempts were funded and dispatched. The other 98 were rejected before reaching the provider.",
+      },
+      {
+        title: "Settle a late charge once",
+        description: "After a timeout and process kill, the replacement saw 28 credits held and one occupied slot. Two copies of trusted evidence produced one 16-credit charge, one canonical result, and zero occupied slots.",
+      },
+    ],
+    scope: "The recovery drill used the Rust gateway, reconciler, DynamoDB Local, and loopback simulations of Bedrock and CloudWatch. Live AWS validation remains pending.",
   },
   {
-    id: 3,
-    stars: 5,
-    name: "Anthony Sean",
-    proffesion: "Chief Technology Officer at DealJet",
-    description:
-      "“On several occasions, I have had the privilege to work with Andrija, and he has never failed to impress. While he possesses a great level of knowledge in frontend development, what I find most remarkable about him is his obsession with getting every detail right in order to achieve perfection in the end-user experience. He always pays attention to the project requirements, raises up some pertinent issues, and most importantly delivers beyond the call of duty. Andrija is the kind of person who adds value to the team he's in!”",
-    image: "/imgs/avatars/Anthony.jpg",
-  },
-  {
-    id: 4,
-    stars: 5,
-    name: "Bogdan Aleksic",
-    proffesion: "Investment Educator and Crypto Expert",
-    description:
-      "“I got on board Andrija from Upwork to help me develop a website for my course on blockchain, cryptocurrency, and investment techniques. Because of his effort, I was able to generate considerable sales from my course after launching it, and I have received good reviews about the design and functionality of the website. Andrija is someone I would highly recommend!”",
-    image: "/imgs/avatars/bogdan.svg",
+    id: "kubernetes-release-controller",
+    repository: `${profile.github}/kubernetes-release-controller`,
+    title: "Kubernetes Release Controller",
+    category: "Progressive delivery",
+    theme: "release",
+    premise: "Both return 200. One fulfills the order.",
+    summary:
+      "A canary release controller that checks durable business completion and restores stable traffic when a candidate accepts orders it fails to fulfill.",
+    stack: ["Java 21", "Spring Boot", "Kubernetes", "Argo Rollouts"],
+    metric: { value: "18.6 s", label: "from gate decision to stable-only traffic" },
+    flow: ["Canary traffic", "Revision-bound probes", "Fulfillment gate", "Traffic decision"],
+    design:
+      "The controller evaluates durable order fulfillment against the expected application revisions alongside HTTP reliability and latency. Argo Rollouts uses the result to hold, promote, or roll back traffic, and Argo CD reconciles the release state in Git.",
+    checks: [
+      {
+        title: "Detect the silent failure",
+        description: "Both revisions returned HTTP 200 in a live 5% canary. PostgreSQL showed 130 of 130 stable probes fulfilled and zero of 130 candidate probes fulfilled in the decisive window.",
+      },
+      {
+        title: "Roll back and repair",
+        description: "Traefik restored 100% stable traffic 18.6 seconds after the gate decision. The Git revert converged, and sending the same repair request twice produced one durable fulfillment.",
+      },
+    ],
+    scope: "The live rollback ran in a local Kubernetes lab. The healthy rollout held at 5% under the standard policy because sample counts fell short. Healthy promotion through 25% and 100% remains unverified.",
   },
 ];

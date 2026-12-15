@@ -1,31 +1,40 @@
 import Link from "next/link";
-import { portfolioProjects } from "../_lib/constants";
-import ProjectCard from "./ProjectCard";
-import ShinyButton from "./ui/ShinyButton";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { portfolioProjects, profile } from "../_lib/constants";
+import ProjectVisual from "./ProjectVisual";
 
-const ProjectsSection = () => {
+export default function ProjectsSection() {
   return (
-    <div className="py-32" id="work">
-      <div className="flex gap-4 flex-col sm:flex-row sm:items-center justify-between">
-        <h2 className="text-3xl min-[430px]:text-4xl md:text-5xl font-bold dark:text-stone-200">
-          My portfolio
-        </h2>
-
-        <ShinyButton icon={<ChevronRight />}>
-          <Link href="https://github.com/gaganpkumar12" target="_blank">
-            All Projects
-          </Link>
-        </ShinyButton>
+    <section className="portfolio-section" id="work" aria-labelledby="work-title">
+      <div className="section-heading">
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <a className="text-link" href={profile.github}>GitHub profile <ArrowUpRight size={17} /></a>
       </div>
-
-      <div className="grid lg:grid-cols-2 gap-4 mt-8">
+      <ul className="project-grid" role="list">
         {portfolioProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <li key={project.id}>
+            <article className="project-card">
+              <Link className="project-link" href={`/work/${project.id}`}>
+                <ProjectVisual project={project} />
+                <div className="project-copy">
+                  <div className="project-topline">
+                    <p className="eyebrow">{project.category}</p>
+                    <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p className="project-premise">{project.premise}</p>
+                  <ul role="list" className="tags" aria-label="Technologies">
+                    {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+                  </ul>
+                </div>
+              </Link>
+              <a className="project-source text-link" href={project.repository} aria-label={`Source code for ${project.title}`}>
+                <Github size={15} aria-hidden="true" /> Source code <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </article>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
-};
-
-export default ProjectsSection;
+}
