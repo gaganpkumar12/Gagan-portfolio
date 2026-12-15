@@ -1,4 +1,5 @@
-import { BriefcaseBusiness } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 import { experience } from "../_lib/constants";
 import Reveal from "./Reveal";
 
@@ -12,10 +13,13 @@ export default function ExperienceSection() {
         <article className="experience-card">
           <div className="experience-identity">
             <span className="role-icon" aria-hidden="true"><BriefcaseBusiness size={25} /></span>
-            <p className="eyebrow"><time dateTime="2025-11">Nov 2025</time> – Present</p>
+            <p className="eyebrow"><time dateTime={experience.startDate}>{experience.startLabel}</time> – Present</p>
             <h3>{experience.role}</h3>
             <p className="experience-focus">{experience.focus}</p>
             <p>{experience.company}<br />{experience.location}</p>
+            <Link className="button button-outline experience-detail-link" href={experience.href}>
+              View experience details <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
           <div className="experience-work">
             <p className="experience-summary">{experience.summary}</p>
