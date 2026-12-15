@@ -12,8 +12,8 @@ export default function SiteHeader() {
           <span className="brand-name">{profile.name}</span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
-          <Link href="/#work">Work</Link>
           <Link href="/#experience">Experience</Link>
+          <Link href="/#work">Work</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
         <div className="header-actions">
