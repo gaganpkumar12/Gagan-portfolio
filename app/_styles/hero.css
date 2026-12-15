@@ -71,7 +71,7 @@
   --radius: clamp(6.5rem, 24cqi, 20rem);
   --card-width: clamp(6.5rem, 15cqi, 12rem);
   --card-height: clamp(2.8rem, 5.35cqi, 4rem);
-  --card-lift: clamp(26px, 6svh, 49px);
+  --card-lift: clamp(19px, 4.4svh, 39px);
   --glass-border: color-mix(in srgb, var(--line) 72%, transparent);
   --orbit-shadow: 0 14px 30px -18px #27262162;
   position: relative;
@@ -91,7 +91,8 @@
 .orbit-world {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+  --orbit-turn: 0deg;
+  animation: hero-orbit-turn 38s linear infinite;
 }
 
 .orbit-track {
@@ -109,7 +110,8 @@
   position: absolute;
   left: 50%;
   top: 1%;
-  height: 128%;
+  z-index: 1;
+  height: 139%;
   width: min(57cqi, 33rem);
   transform: translateX(-50%);
 }
@@ -118,41 +120,49 @@
   object-fit: contain;
   object-position: center top;
   filter: grayscale(1) contrast(1.06);
-  mask-image: linear-gradient(#000 65%, #000 71%, #0000 78%);
+  mask-image: linear-gradient(#000 60%, #000 65%, #0000 72%);
+}
+
+@property --orbit-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
 }
 
 .orbit-tilt {
   position: absolute;
-  top: 73%;
+  top: 64%;
   left: 50%;
-  transform: rotateX(10deg) rotateZ(-6deg);
+  width: 0;
+  height: 0;
+  transform: rotateZ(-6deg);
   transform-style: preserve-3d;
 }
-.orbit-spin { transform-style: preserve-3d; animation: hero-orbit-turn 38s linear infinite; }
-@keyframes hero-orbit-turn { to { transform: rotateY(1turn); } }
 
+/* Separate layers keep rear cards behind the portrait on both rendering engines. */
+.orbit-tilt--back { z-index: 0; }
+.orbit-tilt--front { z-index: 2; }
+@keyframes hero-orbit-turn { to { --orbit-turn: 360deg; } }
+
+/* Keep the cards readable as they pass around the portrait, including in WebKit. */
 .orbit-panel {
+  --phase: calc(var(--angle) + var(--orbit-turn));
+  --depth: cos(var(--phase));
+  --rise: calc(var(--offset) * var(--card-lift) + var(--depth) * clamp(16px, 2.6cqi, 32px));
   position: absolute;
+  inset: 0 auto auto 0;
   width: var(--card-width);
   height: var(--card-height);
-  transform: translate(-50%, calc(-50% + var(--offset) * var(--card-lift))) rotateY(var(--angle)) translateZ(var(--radius));
-  transform-style: preserve-3d;
-}
-
-.orbit-panel-front, .orbit-panel-back {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: clamp(8px, 1.2cqi, 15px);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.orbit-panel-front {
+  transform:
+    translate(-50%, -50%)
+    translate3d(calc(sin(var(--phase)) * var(--radius)), var(--rise), calc(var(--depth) * var(--radius) * .64))
+    rotateY(calc(sin(var(--phase)) * 32deg));
   display: flex;
   align-items: center;
   gap: clamp(5px, .95cqi, 11px);
   padding-inline: clamp(6px, 1.12cqi, 14px);
+  border: 1px solid var(--glass-border);
+  border-radius: clamp(8px, 1.2cqi, 15px);
   background: linear-gradient(
     108deg,
     var(--surface),
@@ -163,23 +173,17 @@
   text-align: left;
 }
 
-.orbit-panel-front p {
+.orbit-tilt--front .orbit-panel { opacity: clamp(0, calc(var(--depth) * 10), 1); }
+.orbit-tilt--back .orbit-panel { opacity: clamp(0, calc(var(--depth) * -8), .61); }
+
+.orbit-panel p {
   display: grid;
   min-width: 0;
   gap: 3px;
   line-height: 1.1;
 }
-.orbit-panel-front strong { font-weight: 800; font-size: clamp(.69rem, 1.32cqi, 1rem); }
-.orbit-panel-front p span { color: var(--muted); font-size: clamp(.53rem, .84cqi, .72rem); }
-
-.orbit-panel-back {
-  transform: rotateY(.5turn);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(120deg, var(--surface), transparent),
-    repeating-linear-gradient(115deg, transparent 0 7px, var(--glass-border) 8px, transparent 9px 14px);
-  opacity: .82;
-}
+.orbit-panel strong { font-weight: 800; font-size: clamp(.69rem, 1.32cqi, 1rem); }
+.orbit-panel p span { color: var(--muted); font-size: clamp(.53rem, .84cqi, .72rem); }
 
 .orbit-icon, .orbit-feature-icon {
   display: grid;
@@ -255,7 +259,7 @@
 .orbit-pause-input:focus-visible + .orbit-pause { outline: 2px solid var(--accent); outline-offset: 3px; }
 .orbit-play-icon, .orbit-pause-input:checked + .orbit-pause .orbit-pause-icon { display: none; }
 .orbit-pause-input:checked + .orbit-pause .orbit-play-icon { display: block; }
-.orbit-pause-input:checked ~ .orbit-stage .orbit-spin { animation-play-state: paused; }
+.orbit-pause-input:checked ~ .orbit-stage .orbit-world { animation-play-state: paused; }
 
 .hero-meta {
   display: flex;
@@ -290,7 +294,8 @@
   .orbit-portrait { width: min(78cqi, 24rem); height: 114%; }
   .orbit-portrait img { mask-image: linear-gradient(#000 71%, #000 81%, #0000 88%); }
   .orbit-track { top: 66%; width: calc(2.1 * var(--radius)); height: 77px; }
-  .orbit-tilt { top: 71%; }
+  .orbit-tilt { top: 65%; }
+  .orbit-panel:nth-child(n + 5) { display: none; }
 }
 
 @media (max-width: 385px) {
@@ -303,6 +308,7 @@
   .hero { --hero-top: clamp(1.25rem, 3.4svh, 2.2rem); --stage-min: clamp(12.2rem, 34.5svh, 17.2rem); }
   .hero h1 { font-size: clamp(2.45rem, min(7.5cqi, 9.8svh), 4.65rem); }
   .orbit-feature { padding: 11px 12px; }
+  .orbit-tilt { top: 61%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

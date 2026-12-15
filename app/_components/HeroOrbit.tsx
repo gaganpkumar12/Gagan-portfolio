@@ -47,23 +47,20 @@ export default function HeroOrbit() {
               sizes="(max-width: 700px) 75vw, (max-width: 1000px) 52vw, 530px"
             />
           </div>
-          <div className="orbit-tilt" aria-hidden="true">
-            <div className="orbit-spin">
+          {(["back", "front"] as const).map((layer) => (
+            <div className={`orbit-tilt orbit-tilt--${layer}`} aria-hidden="true" key={layer}>
               {panels.map(({ label, context, icon: Icon, angle, offset, tone }) => (
                 <div
                   className="orbit-panel"
                   key={label}
                   style={{ "--angle": `${angle}deg`, "--offset": offset } as CSSProperties}
                 >
-                  <div className="orbit-panel-front">
-                    <i className={`orbit-icon orbit-icon-${tone}`}><Icon size={18} /></i>
-                    <p><strong>{label}</strong><span>{context}</span></p>
-                  </div>
-                  <span className="orbit-panel-back" />
+                  <span className={`orbit-icon orbit-icon-${tone}`}><Icon size={18} /></span>
+                  <p><strong>{label}</strong><span>{context}</span></p>
                 </div>
               ))}
             </div>
-          </div>
+          ))}
         </div>
       </div>
       {featured.map(({ project, title, caption }) => (
