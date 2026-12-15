@@ -17,5 +17,6 @@ Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run bu
 
 - Edit `app/_lib/constants.ts` for project details, experience, skills, and contact links.
 - Project IDs generate the case-study routes at `/work/<project-id>`.
+- `public/demos/` contains the browser-only editions of Settlement Lab, Gateway Lab, and rollout.dev. Settlement Lab uses synthetic replay data, Gateway Lab uses captured local traces, and rollout.dev uses its sanitized release archive. The case studies load these editions without a backend.
 - Replace `public/resume/Gagan-Prasanna-Resume.pdf` when the résumé changes.
 - Shared styles and theme tokens live in `app/_styles/globals.css`.

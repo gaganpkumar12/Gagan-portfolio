@@ -35,19 +35,22 @@ export const skillGroups = [
     id: "backend",
     title: "Backend & data",
     description: "Build APIs, model durable data, and process events.",
-    skills: ["Java", "Rust", "Node.js", "REST", "PostgreSQL", "DynamoDB", "Kafka", "Convex"],
+    core: ["Java", "Rust", "PostgreSQL", "Kafka"],
+    supporting: ["Node.js", "REST", "DynamoDB", "Convex"],
   },
   {
     id: "cloud",
     title: "Cloud & delivery",
     description: "Deploy reproducibly and roll out changes safely.",
-    skills: ["AWS", "Kubernetes", "Docker", "Argo Rollouts", "Argo CD", "Terraform", "CI/CD"],
+    core: ["AWS", "Kubernetes", "Terraform", "Docker"],
+    supporting: ["Argo Rollouts", "Argo CD", "CI/CD"],
   },
   {
     id: "quality",
     title: "Product & quality",
     description: "Ship web and mobile workflows with contract and integration tests.",
-    skills: ["TypeScript", "React", "Next.js", "React Native", "Contract testing", "Integration testing"],
+    core: ["TypeScript", "React", "Next.js", "React Native"],
+    supporting: ["Contract testing", "Integration testing"],
   },
 ] as const;
 
@@ -63,6 +66,13 @@ export type Project = {
   repository: string;
   stack: string[];
   metric: Fact;
+  demo: {
+    name: string;
+    path: string;
+    mode: string;
+    description: string;
+    highlights: Fact[];
+  };
   flow: string[];
   design: string;
   checks: { title: string; description: string }[];
@@ -81,6 +91,16 @@ export const portfolioProjects: Project[] = [
       "A settlement ledger that traces bank deposits back to the original evidence and keeps the books balanced through late receipts, duplicate deliveries, and worker crashes.",
     stack: ["Java 21", "PostgreSQL", "Kafka"],
     metric: { value: "100,000", label: "deliveries checked against a SQL oracle" },
+    demo: {
+      name: "Settlement Lab",
+      path: "/demos/settlement-lab/index.html",
+      mode: "Interactive replay",
+      description: "Apply the late $1 receipt, switch back to the original snapshot, then replay the receipt to check for duplicate postings.",
+      highlights: [
+        { value: "$1.00 → $0.00", label: "shortfall after the late receipt" },
+        { value: "0", label: "duplicate economic effects in the replay" },
+      ],
+    },
     flow: ["Raw receipts", "Balanced ledger", "Kafka outbox", "Reporting"],
     design:
       "Payment, processor, and bank records go into a checksummed archive. PostgreSQL enforces balanced, append-only journals. A transactional outbox publishes changes to Kafka, and a reporting inbox deduplicates deliveries before updating versioned explanations.",
@@ -111,6 +131,16 @@ export const portfolioProjects: Project[] = [
       "A multi-tenant gateway that enforces inference budgets and concurrency across replicas and settles an unresolved provider charge after a crash.",
     stack: ["Rust", "Axum", "DynamoDB"],
     metric: { value: "2 of 100", label: "racing calls funded and dispatched" },
+    demo: {
+      name: "Gateway Lab",
+      path: "/demos/gateway-lab/index.html",
+      mode: "Recorded drills",
+      description: "Replay the 100-caller race, inspect ledger snapshots during timeout recovery, or compare the equal-capacity trials.",
+      highlights: [
+        { value: "98", label: "callers left unfunded in the race" },
+        { value: "1", label: "canonical result after the retry drill" },
+      ],
+    },
     flow: ["Tenant request", "Durable hold", "Provider call", "Reconciler"],
     design:
       "A conditional DynamoDB transaction reserves credits and a physical-call slot. The provider gets one dispatch per attempt. A separate reconciler uses trusted completion evidence to settle usage, release capacity, and record the canonical result.",
@@ -137,6 +167,16 @@ export const portfolioProjects: Project[] = [
       "A canary release controller that checks durable business completion and restores stable traffic when a candidate accepts orders it fails to fulfill.",
     stack: ["Java 21", "Spring Boot", "Kubernetes", "Argo Rollouts"],
     metric: { value: "18.6 s", label: "from gate decision to stable-only traffic" },
+    demo: {
+      name: "rollout.dev",
+      path: "/demos/rollout/index.html",
+      mode: "Saved release evidence",
+      description: "Compare durable fulfillment across revisions, then search the gate decisions or switch to the capacity hold.",
+      highlights: [
+        { value: "130 / 130", label: "stable probes fulfilled" },
+        { value: "0 / 130", label: "candidate probes fulfilled" },
+      ],
+    },
     flow: ["Canary traffic", "Revision-bound probes", "Fulfillment gate", "Traffic decision"],
     design:
       "The controller evaluates durable order fulfillment against the expected application revisions alongside HTTP reliability and latency. Argo Rollouts uses the result to hold, promote, or roll back traffic, and Argo CD reconciles the release state in Git.",

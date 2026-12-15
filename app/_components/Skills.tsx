@@ -10,17 +10,22 @@ export default function Skills() {
         <h2 id="skills-title">Technical toolkit<span>.</span></h2>
       </div>
       <div className="toolkit-grid">
-        {skillGroups.map(({ id, title, description, skills }) => {
+        {skillGroups.map(({ id, title, description, core, supporting }) => {
           const Icon = icons[id];
 
           return (
             <article className={`toolkit-card toolkit-card-${id}`} key={id}>
-              <span className="toolkit-icon"><Icon size={22} aria-hidden="true" /></span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <ul role="list" className="tags">
-                {skills.map((skill) => <li key={skill}>{skill}</li>)}
+              <div className="toolkit-heading">
+                <span className="toolkit-icon"><Icon size={20} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+              </div>
+              <ul role="list" className="toolkit-core" aria-label="Core technologies">
+                {core.map((skill) => <li key={skill}>{skill}</li>)}
               </ul>
+              <ul role="list" className="toolkit-supporting" aria-label="Supporting technologies">
+                {supporting.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+              <p>{description}</p>
             </article>
           );
         })}

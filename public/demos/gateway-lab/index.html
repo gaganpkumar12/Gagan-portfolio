@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="Replay recorded billing and failure scenarios from a Rust inference gateway.">
+  <title>Gateway Lab — Inference Control Room</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><span class="mark" aria-hidden="true">&gt;_</span><span>gateway<span class="mint">.lab</span><small>INFERENCE CONTROL ROOM</small></span></div>
+      <nav aria-label="Scenarios">
+        <p class="nav-label">SCENARIOS</p>
+        <button class="nav-btn" data-page="race" aria-current="page"><span aria-hidden="true">⋔</span>Replica contention</button>
+        <button class="nav-btn" data-page="recovery"><span aria-hidden="true">↻</span>Timeout recovery</button>
+        <button class="nav-btn" data-page="retry"><span aria-hidden="true">⇉</span>Retry billing</button>
+        <button class="nav-btn" data-page="bedrock"><span aria-hidden="true">⌘</span>Bedrock evidence</button>
+        <p class="nav-label secondary-label">MEASUREMENTS</p>
+        <button class="nav-btn" data-page="scale"><span aria-hidden="true">▥</span>Capacity study</button>
+      </nav>
+      <div class="rail-footer"><span class="mini-dot"></span><div>Recorded local tests<small>Rust · DynamoDB Local</small></div></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>gateway</span><span class="slash">/</span><strong id="crumb">replica-contention</strong></div>
+        <span class="connection" id="connection"><span class="mini-dot"></span>Loading recordings</span>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span id="category">FAILURE LAB</span></div>
+            <h1 id="title">Replica contention<span>.</span></h1>
+            <p id="description">Send 100 concurrent callers across two gateway replicas and trace the requests that reach the provider.</p>
+          </div>
+          <button class="primary" id="run" disabled><span aria-hidden="true">▶</span><span id="run-label">Replay 100 callers</span></button>
+        </section>
+        <div id="message" class="message" role="alert" hidden></div>
+        <div id="live-page">
+          <section class="ledger" aria-label="Tenant ledger">
+            <div class="metric"><p><span class="metric-dot available"></span>Available</p><strong id="available">1,000</strong><small>credits free to reserve</small></div>
+            <div class="metric"><p><span class="metric-dot held"></span>Held</p><strong id="held">0</strong><small>credits reserved</small></div>
+            <div class="metric"><p><span class="metric-dot settled"></span>Settled</p><strong id="settled">0</strong><small>credits charged</small></div>
+            <div class="metric"><p><span class="metric-dot slots"></span>Execution slots</p><strong id="slots">0<span class="dim">/2</span></strong><small id="ledger-origin">scenario baseline</small></div>
+          </section>
+          <section class="panel caller-panel" id="callers" aria-labelledby="caller-title">
+            <div class="panel-head"><h2 id="caller-title">100 concurrent callers</h2><span class="tag" id="caller-caption">Two replicas</span></div>
+            <div class="caller-body">
+              <div class="caller-grid" id="caller-grid" aria-hidden="true"></div>
+              <div class="caller-legend">
+                <div><span class="metric-dot available"></span><strong id="funded">—</strong><span>funded</span></div>
+                <div><span class="metric-dot unfunded-dot"></span><strong id="denied">—</strong><span>unfunded</span></div>
+              </div>
+            </div>
+          </section>
+          <div class="panel-grid">
+            <div class="column">
+              <section class="panel timeline-panel">
+                <div class="panel-head"><h2>Request lifecycle</h2><span class="tag" id="run-state">READY</span></div>
+                <ol class="timeline" id="timeline"></ol>
+              </section>
+              <section class="panel terminal">
+                <div class="panel-head">
+                  <h2><span class="terminal-icon" aria-hidden="true">&gt;_</span> Event stream</h2>
+                  <div class="terminal-actions"><button class="quiet" id="latest" hidden>Latest ledger</button><button class="quiet" id="copy" disabled>Copy trace</button></div>
+                </div>
+                <div class="terminal-body" id="trace" aria-label="Event stream"><div class="terminal-empty"><span class="mint">$</span> ready to run replica-contention<span class="cursor" aria-hidden="true"></span></div></div>
+              </section>
+            </div>
+            <aside class="column details" aria-label="Run details">
+              <section class="panel invariant">
+                <div class="panel-head"><h2>Ledger invariant</h2><span class="invariant-mark" id="invariant-mark" aria-hidden="true">≡</span></div>
+                <div class="invariant-body"><strong id="equation">1000 + 0 + 0 = 1000</strong><p>Available + held + settled = total credits.</p></div>
+              </section>
+              <section class="panel context">
+                <div class="panel-head"><h2>Run details</h2></div>
+                <dl>
+                  <div><dt>Provider</dt><dd id="provider">Deterministic stub</dd></div>
+                  <div><dt>Storage</dt><dd>DynamoDB Local</dd></div>
+                  <div><dt>Provider sends</dt><dd id="sends">—</dd></div>
+                  <div><dt>Attempts</dt><dd id="attempt">—</dd></div>
+                  <div id="canonical-row" hidden><dt>Canonical results</dt><dd id="canonical">—</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div id="scale-page" hidden>
+          <section class="panel comparison">
+            <div class="panel-head"><h2>Verified goodput</h2><span class="tag">RECORDED RUN</span></div>
+            <div class="comparison-body" id="comparison"></div>
+          </section>
+          <section class="panel trials">
+            <div class="panel-head"><h2>Trial results</h2><a class="quiet" href="./benchmark.json" download="equal-capacity.json">Download JSON ↓</a></div>
+            <div class="table-scroll"><table>
+              <thead><tr><th scope="col">Trial</th><th scope="col">Cells</th><th scope="col">Verified / sec</th><th scope="col">p95 latency</th><th scope="col">Verified / offered</th></tr></thead>
+              <tbody id="trial-rows"></tbody>
+            </table></div>
+          </section>
+        </div>
+        <span id="announcement" class="sr-only" role="status"></span>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
