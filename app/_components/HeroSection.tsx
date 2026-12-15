@@ -1,6 +1,7 @@
-import { ArrowRight, Download, Github, Linkedin, MapPin } from "lucide-react";
+import { ArrowRight, Download, MapPin } from "lucide-react";
 import { profile } from "../_lib/constants";
 import HeroOrbit from "./HeroOrbit";
+import HeroSocialLinks from "./HeroSocialLinks";
 import "../_styles/hero.css";
 
 export default function HeroSection() {
@@ -8,7 +9,10 @@ export default function HeroSection() {
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-role">Software Engineer</p>
-        <h1 id="hero-title">{profile.name} <span className="hero-specialty">Backend &amp; Cloud</span></h1>
+        <h1 id="hero-title">
+          {profile.name}{" "}
+          <span className="hero-specialty"><span data-hero-glyph="github">B</span>ackend &amp; Clou<span data-hero-glyph="linkedin">d</span></span>
+        </h1>
         <p className="hero-summary">
           I build reliable backend systems, cloud infrastructure, and safe release workflows.
         </p>
@@ -20,12 +24,11 @@ export default function HeroSection() {
             <Download size={16} aria-hidden="true" /> Download résumé
           </a>
         </div>
+        <HeroSocialLinks />
       </div>
       <HeroOrbit />
       <div className="hero-meta">
         <span className="location"><MapPin size={16} aria-hidden="true" /> {profile.location}</span>
-        <a href={profile.github} aria-label="GitHub profile"><Github size={18} aria-hidden="true" /></a>
-        <a href={profile.linkedin} aria-label="LinkedIn profile"><Linkedin size={18} aria-hidden="true" /></a>
       </div>
     </section>
   );

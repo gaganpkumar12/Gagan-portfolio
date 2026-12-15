@@ -45,7 +45,7 @@ export default function HeroOrbit() {
               preload
               width={960}
               height={1200}
-              sizes="(max-width: 700px) 86vw, (max-width: 1000px) 61vw, 625px"
+              sizes="(max-width: 700px) 94vw, (max-width: 1000px) 70vw, 672px"
             />
           </div>
           {(["back", "front"] as const).map((layer) => (
