@@ -24,17 +24,32 @@ export const experience = {
   ],
   stats: [
     { value: "429", label: "Website bookings in an audited week" },
-    { value: "5", label: "REST-integrated product surfaces" },
+    { value: "5", label: "Product interfaces connected via REST" },
     { value: "93.3%", label: "Of 345 direct website changes accompanied by tests" },
   ],
   stack: ["TypeScript", "React", "Next.js", "React Native", "Expo", "Node.js", "Convex"],
 };
 
 export const skillGroups = [
-  { title: "Backend & data", skills: ["Java", "Rust", "Node.js", "REST", "PostgreSQL", "DynamoDB", "Kafka", "Convex"] },
-  { title: "Cloud & delivery", skills: ["AWS", "Kubernetes", "Docker", "Argo Rollouts", "Argo CD", "Terraform", "CI/CD"] },
-  { title: "Product & quality", skills: ["TypeScript", "React", "Next.js", "React Native", "Contract testing", "Integration testing"] },
-];
+  {
+    id: "backend",
+    title: "Backend & data",
+    description: "Build APIs, model durable data, and process events.",
+    skills: ["Java", "Rust", "Node.js", "REST", "PostgreSQL", "DynamoDB", "Kafka", "Convex"],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & delivery",
+    description: "Deploy reproducibly and roll out changes safely.",
+    skills: ["AWS", "Kubernetes", "Docker", "Argo Rollouts", "Argo CD", "Terraform", "CI/CD"],
+  },
+  {
+    id: "quality",
+    title: "Product & quality",
+    description: "Ship web and mobile workflows with contract and integration tests.",
+    skills: ["TypeScript", "React", "Next.js", "React Native", "Contract testing", "Integration testing"],
+  },
+] as const;
 
 type Fact = { value: string; label: string };
 
