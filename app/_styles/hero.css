@@ -108,19 +108,32 @@
 
 .orbit-portrait {
   position: absolute;
-  left: 50%;
-  top: 1%;
+  inset: 0;
   z-index: 1;
-  height: 139%;
-  width: min(57cqi, 33rem);
-  transform: translateX(-50%);
+  /* Anchor the fade to the visible stage so the crop stays soft at every size. */
+  mask-image: linear-gradient(
+    #000 69%,
+    rgb(0 0 0 / .96) 77%,
+    rgb(0 0 0 / .83) 83%,
+    rgb(0 0 0 / .56) 89%,
+    rgb(0 0 0 / .24) 94%,
+    rgb(0 0 0 / .055) 98%,
+    transparent
+  );
 }
 
 .orbit-portrait img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  height: 155%;
+  max-width: min(66cqi, 39rem);
   object-fit: contain;
   object-position: center top;
+  transform: translateX(-50%);
   filter: grayscale(1) contrast(1.06);
-  mask-image: linear-gradient(#000 60%, #000 65%, #0000 72%);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 @property --orbit-turn {
@@ -291,8 +304,7 @@
     --card-height: clamp(2.65rem, 13.2cqi, 3.4rem);
     --card-lift: 26px;
   }
-  .orbit-portrait { width: min(78cqi, 24rem); height: 114%; }
-  .orbit-portrait img { mask-image: linear-gradient(#000 71%, #000 81%, #0000 88%); }
+  .orbit-portrait img { height: 126%; max-width: min(89cqi, 27rem); }
   .orbit-track { top: 66%; width: calc(2.1 * var(--radius)); height: 77px; }
   .orbit-tilt { top: 65%; }
   .orbit-panel:nth-child(n + 5) { display: none; }

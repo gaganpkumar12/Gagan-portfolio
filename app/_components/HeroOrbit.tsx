@@ -43,8 +43,9 @@ export default function HeroOrbit() {
               src="/imgs/portfolio/gagan-studio-portrait.webp"
               alt={`Portrait of ${profile.name}`}
               preload
-              fill
-              sizes="(max-width: 700px) 75vw, (max-width: 1000px) 52vw, 530px"
+              width={960}
+              height={1200}
+              sizes="(max-width: 700px) 86vw, (max-width: 1000px) 61vw, 625px"
             />
           </div>
           {(["back", "front"] as const).map((layer) => (
