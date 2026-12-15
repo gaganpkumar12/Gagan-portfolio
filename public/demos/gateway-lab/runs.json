@@ -1,0 +1,192 @@
+{
+  "bedrock": [
+    {
+      "demo_event": "1. Bedrock fixture ready",
+      "fields": {
+        "available": 1000,
+        "held": 0,
+        "settled": 0,
+        "active_slots": 0,
+        "slot_limit": 2
+      }
+    },
+    {
+      "demo_event": "2. Gateway replaced with hold intact",
+      "fields": {
+        "available": 972,
+        "held": 28,
+        "settled": 0,
+        "active_slots": 1,
+        "slot_limit": 2,
+        "http": 202,
+        "provider_sends": 1,
+        "attempt_id": "attempt-01"
+      }
+    },
+    {
+      "demo_event": "3. Wrong-role evidence rejected",
+      "fields": {
+        "manual_evidence_http": 403,
+        "attempt_id": "attempt-01"
+      }
+    },
+    {
+      "demo_event": "4. Trusted evidence settled once",
+      "fields": {
+        "available": 984,
+        "held": 0,
+        "settled": 16,
+        "active_slots": 0,
+        "slot_limit": 2,
+        "provider_sends": 1,
+        "http": 200,
+        "actual_charge": 16,
+        "identical_evidence_replays": 2,
+        "attempt_id": "attempt-01"
+      }
+    }
+  ],
+  "race": [
+    {
+      "demo_event": "Ready for contention",
+      "fields": {
+        "requests": 100,
+        "available": 1000,
+        "held": 0,
+        "settled": 0,
+        "active_slots": 0,
+        "slot_limit": 2
+      }
+    },
+    {
+      "demo_event": "Cross-replica invariant passed",
+      "fields": {
+        "funded": 2,
+        "denied": 98,
+        "provider_sends": 2,
+        "rechecked_pending": 0,
+        "available": 928,
+        "held": 72,
+        "settled": 0,
+        "active_slots": 2,
+        "slot_limit": 2,
+        "attempt_ids": [
+          "attempt-01",
+          "attempt-02"
+        ]
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "demo_event": "1. Before the call",
+      "fields": {
+        "available": 60,
+        "held": 0,
+        "settled": 0,
+        "active_slots": 0,
+        "slot_limit": 2
+      }
+    },
+    {
+      "demo_event": "2. Timeout and gateway killed",
+      "fields": {
+        "http": 202,
+        "provider_sends": 1,
+        "available": 24,
+        "held": 36,
+        "settled": 0,
+        "active_slots": 1,
+        "slot_limit": 2,
+        "attempt_id": "attempt-01"
+      }
+    },
+    {
+      "demo_event": "3. Same key stays pending and new work is denied",
+      "fields": {
+        "same_key_http": 202,
+        "fresh_key_http": 429,
+        "provider_sends": 1,
+        "available": 24,
+        "held": 36,
+        "settled": 0,
+        "active_slots": 1,
+        "slot_limit": 2
+      }
+    },
+    {
+      "demo_event": "4. Late usage settled once",
+      "fields": {
+        "http": 200,
+        "actual_charge": 28,
+        "released_credits": 8,
+        "identical_evidence_replays": 2,
+        "provider_sends": 1,
+        "available": 32,
+        "held": 0,
+        "settled": 28,
+        "active_slots": 0,
+        "slot_limit": 2,
+        "canonical_attempt": "attempt-01"
+      }
+    },
+    {
+      "demo_event": "5. Previously denied request succeeds",
+      "fields": {
+        "http": 200,
+        "provider_sends": 2,
+        "available": 7,
+        "held": 0,
+        "settled": 53,
+        "active_slots": 0,
+        "slot_limit": 2
+      }
+    }
+  ],
+  "retry": [
+    {
+      "demo_event": "First attempt timed out with a funded hold",
+      "fields": {
+        "http": 202,
+        "provider_sends": 1,
+        "available": 965,
+        "held": 35,
+        "settled": 0,
+        "active_slots": 1,
+        "slot_limit": 2,
+        "attempt_id": "attempt-01"
+      }
+    },
+    {
+      "demo_event": "Explicit retry funded a second physical call",
+      "fields": {
+        "http": 202,
+        "provider_sends": 2,
+        "available": 930,
+        "held": 70,
+        "settled": 0,
+        "active_slots": 2,
+        "slot_limit": 2,
+        "attempt_ids": [
+          "attempt-01",
+          "attempt-02"
+        ]
+      }
+    },
+    {
+      "demo_event": "Two charges settled. One canonical result replayed.",
+      "fields": {
+        "http": 200,
+        "actual_charge": 52,
+        "canonical_results": 1,
+        "provider_sends": 2,
+        "available": 948,
+        "held": 0,
+        "settled": 52,
+        "active_slots": 0,
+        "slot_limit": 2,
+        "canonical_attempt": "attempt-02"
+      }
+    }
+  ]
+}

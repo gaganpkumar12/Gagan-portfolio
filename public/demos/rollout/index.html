@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Release telemetry, revision-bound fulfillment evidence, and the audit trail for a Kubernetes release controller.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>rollout.dev — Release console</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Console navigation">
+      <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true">&gt;_</span><span>rollout<span class="brand-domain">.dev</span><small>RELEASE CONTROL</small></span></a>
+      <nav class="navigation" aria-label="Workspace">
+        <a href="#overview" data-page="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⊞</span>Overview</a>
+        <a href="#releases" data-page="releases"><span class="nav-icon" aria-hidden="true">◇</span>Releases</a>
+        <a href="#audit" data-page="audit"><span class="nav-icon" aria-hidden="true">≡</span>Audit log</a>
+        <a href="#evidence" data-page="evidence"><span class="nav-icon" aria-hidden="true">◎</span>Evidence</a>
+      </nav>
+      <div class="connection"><div><span id="connection-dot" class="dot"></span><span id="connection-name">Saved evidence</span></div><small id="connection-subtitle">Kind · cell-01</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <div class="breadcrumb"><span>workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb-page">overview</strong></div>
+        <div class="toolbar-actions">
+          <label class="sr-only" for="source">Release data source</label>
+          <div class="select-wrap"><select id="source"><option value="fault">Fulfillment regression</option></select><span aria-hidden="true">⌄</span></div>
+          <button class="button" id="refresh" type="button"><span aria-hidden="true">↻</span><span>Refresh</span></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1" aria-busy="true">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="view"><div class="panel loading">Loading release evidence…</div></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-header"><h2 id="dialog-title">Audit event</h2><button type="submit" class="button" aria-label="Close details">×</button></form>
+    <pre id="dialog-content"></pre>
+  </dialog>
+  <div id="status-message" class="sr-only" role="status"></div>
+</body>
+</html>

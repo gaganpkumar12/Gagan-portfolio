@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-12-12T14:38:18.106213+00:00",
+  "host": {
+    "os": "Darwin",
+    "cpu": "arm64"
+  },
+  "scope": "One host, debug binaries, DynamoDB Local. Two-cell trials use separate tables and gateways with one shared model stub.",
+  "per_tenant_offered_per_s": 12,
+  "steady_seconds": 6,
+  "warmup_seconds": 2,
+  "total_gateway_workers": 2,
+  "provider_stubs": 1,
+  "stub_delay_ms": 180,
+  "lanes_per_tenant": 4,
+  "budget_units_per_tenant": 1000000,
+  "slots_per_tenant": 8,
+  "deadline_ms": 2500,
+  "trial_order": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "trials": [
+    {
+      "trial": "trial-1-cell-1",
+      "cells": 1,
+      "workers_per_cell": 2,
+      "offered": 144,
+      "status_counts": {
+        "429": 96,
+        "200": 48
+      },
+      "rejections_by_reason": {
+        "queue_timeout": 96
+      },
+      "qualified": 48,
+      "verified_completions_per_s": 8.0,
+      "completion_p95_ms": 564,
+      "generator_p95_ms": {
+        "a": 8,
+        "b": 4
+      },
+      "generator_calibrated": true,
+      "receipts_including_warmup": 66,
+      "settled_units_including_warmup": 2112,
+      "per_tenant_qualified": {
+        "a": 5,
+        "b": 43
+      }
+    },
+    {
+      "trial": "trial-2-cell-2",
+      "cells": 2,
+      "workers_per_cell": 1,
+      "offered": 144,
+      "status_counts": {
+        "429": 92,
+        "200": 52
+      },
+      "rejections_by_reason": {
+        "queue_timeout": 92
+      },
+      "qualified": 52,
+      "verified_completions_per_s": 8.666666666666666,
+      "completion_p95_ms": 381,
+      "generator_p95_ms": {
+        "a": 2,
+        "b": 2
+      },
+      "generator_calibrated": true,
+      "receipts_including_warmup": 72,
+      "settled_units_including_warmup": 2304,
+      "per_tenant_qualified": {
+        "a": 26,
+        "b": 26
+      }
+    },
+    {
+      "trial": "trial-3-cell-2",
+      "cells": 2,
+      "workers_per_cell": 1,
+      "offered": 144,
+      "status_counts": {
+        "429": 102,
+        "200": 42
+      },
+      "rejections_by_reason": {
+        "queue_timeout": 102
+      },
+      "qualified": 42,
+      "verified_completions_per_s": 7.0,
+      "completion_p95_ms": 515,
+      "generator_p95_ms": {
+        "a": 4,
+        "b": 5
+      },
+      "generator_calibrated": true,
+      "receipts_including_warmup": 56,
+      "settled_units_including_warmup": 1792,
+      "per_tenant_qualified": {
+        "a": 21,
+        "b": 21
+      }
+    },
+    {
+      "trial": "trial-4-cell-1",
+      "cells": 1,
+      "workers_per_cell": 2,
+      "offered": 144,
+      "status_counts": {
+        "429": 92,
+        "200": 52
+      },
+      "rejections_by_reason": {
+        "queue_timeout": 92
+      },
+      "qualified": 52,
+      "verified_completions_per_s": 8.666666666666666,
+      "completion_p95_ms": 388,
+      "generator_p95_ms": {
+        "a": 2,
+        "b": 2
+      },
+      "generator_calibrated": true,
+      "receipts_including_warmup": 70,
+      "settled_units_including_warmup": 2240,
+      "per_tenant_qualified": {
+        "a": 30,
+        "b": 22
+      }
+    }
+  ],
+  "median_verified_completions_per_s": {
+    "1": 8.333333333333332,
+    "2": 7.833333333333333
+  },
+  "observed_ratio_if_calibrated": 0.94
+}

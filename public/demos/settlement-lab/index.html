@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0b1013">
+  <meta name="description" content="Trace a missing dollar through a replay-safe settlement ledger.">
+  <title>Settlement Lab — Deposit Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./console.css">
+  <script type="module" src="./console.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#workspace"><span class="prompt" aria-hidden="true">&gt;_</span><span>settlement<span class="brand-slash">/</span>lab</span></a>
+      <nav aria-label="Workspace"><a href="#workspace">Reconciliation</a><a href="#evidence">Evidence</a><a href="#benchmarks">Benchmarks</a></nav>
+      <div class="top-actions">
+        <span class="mode"><span class="dot" aria-hidden="true"></span><span id="mode">Recorded replay</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <div class="workspace-path"><span>workspace</span><span aria-hidden="true">/</span><span>reconciliation</span><span aria-hidden="true">/</span><b>B-2</b></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">The missing <em>dollar.</em></h1>
+        <p>Follow a short bank deposit from its original evidence to a balanced ledger. Then replay the receipt and see what happens.</p>
+      </div>
+      <div class="hero-balance">
+        <span class="eyebrow" id="gap-label">Unreconciled</span>
+        <strong id="gap" class="numeric">—</strong>
+        <span id="hero-leg">B-2 <span aria-hidden="true">·</span> PO-001 / L-2</span>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="panel ledger" aria-labelledby="ledger-title">
+        <header class="panel-head">
+          <div class="panel-title"><span class="symbol" aria-hidden="true">≡</span><h2 id="ledger-title">Payout breakdown</h2></div>
+          <span class="tag" id="snapshot">Waiting for snapshot</span>
+        </header>
+        <div class="ledger-body">
+          <div class="totals">
+            <div><span>EXPECTED PAYOUT</span><strong class="numeric" id="expected">—</strong></div>
+            <div><span>ALLOCATED TO PAYOUT</span><strong class="numeric" id="allocated">—</strong></div>
+            <div><span>ORIGINAL BANK ROW</span><strong class="numeric" id="observed">—</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Payout leg</th><th scope="col">Expected</th><th scope="col">Allocated</th><th scope="col">Residual</th></tr></thead>
+              <tbody id="legs"></tbody>
+            </table>
+          </div>
+          <div class="ledger-foot"><span id="payout-ref">Payout PO-001</span><span id="freshness">Waiting for data</span></div>
+        </div>
+      </section>
+
+      <section class="panel controls" aria-labelledby="actions-title">
+        <header class="panel-head"><div class="panel-title"><span class="symbol" aria-hidden="true">›_</span><h2 id="actions-title">Replay controls</h2></div><button id="reset" class="text-button" type="button">Reset view</button></header>
+        <div class="controls-body">
+          <p id="mode-help">Explore snapshots captured from a verified run.</p>
+          <button class="action primary" id="apply" type="button" disabled><span><b>Apply late $1 receipt</b><small>Import bank event B-3</small></span><span aria-hidden="true">→</span></button>
+          <button class="action secondary" id="replay" type="button" disabled><span><b>Replay the same receipt</b><small>Check for a duplicate delivery</small></span><span aria-hidden="true">↻</span></button>
+          <p class="activity" id="activity" role="status">Loading the reconciliation snapshot…</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel evidence" id="evidence" aria-labelledby="evidence-title">
+      <header class="panel-head">
+        <div class="panel-title"><span class="symbol" aria-hidden="true">{ }</span><h2 id="evidence-title">Evidence explorer</h2></div>
+        <div class="switch" aria-label="Snapshot">
+          <button id="previous" type="button" disabled aria-pressed="false">Original</button>
+          <button id="current" type="button" aria-pressed="true">Current</button>
+        </div>
+      </header>
+      <div class="evidence-grid">
+        <div id="sources" class="sources" aria-label="Evidence rows"></div>
+        <div class="viewer">
+          <div class="viewer-head"><span id="filename">Evidence locator</span><button id="copy" class="text-button" type="button" disabled>Copy JSON</button></div>
+          <pre tabindex="0" aria-label="Evidence JSON"><code id="payload"></code></pre>
+          <div class="digest"><span>SHA-256</span><samp id="digest">—</samp></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="benchmarks" aria-labelledby="bench-title">
+      <div class="section-head"><div><span class="eyebrow">Measured runs</span><h2 id="bench-title">What happens under load?</h2></div><a href="./replay-data.json" class="button quiet" download>Download evidence <span aria-hidden="true">↓</span></a></div>
+      <div class="split">
+        <div class="panel proof-card"><h3>20,020 deliveries</h3><p>Time to current reporting · local paired run</p><div id="benchmark-bars" class="bench-bars"></div></div>
+        <div class="panel proof-card"><h3>100,000 deliveries</h3><p>Independent replay verification</p><dl class="proof-values" id="volume"></dl></div>
+      </div>
+      <details class="fault"><summary>Inspect the recorded Kafka crash proof</summary><div class="fault-trace" id="fault-trace"></div></details>
+    </section>
+    <footer><span>settlement/lab</span><span>Synthetic financial data · USD</span></footer>
+  </main>
+
+</body>
+</html>
