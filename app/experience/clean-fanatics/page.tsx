@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness } from "lucide-react";
 import { experience } from "../../_lib/constants";
+import OfflinePaymentFlow from "./OfflinePaymentFlow";
+import "./offline-payment.css";
 
 export const metadata: Metadata = {
   title: "Software Engineering at Clean Fanatics",
-  description: "Gagan Prasanna’s work at Clean Fanatics across booking systems, payments, CRM integrations, mobile releases, and engineering quality.",
+  description: "Gagan Prasanna’s work at Clean Fanatics across booking systems, offline payment confirmation, CRM integrations, mobile releases, and engineering quality.",
 };
 
 const auditMetrics = [
@@ -60,7 +62,8 @@ export default function CleanFanaticsExperiencePage() {
           <p className="case-summary">
             I work on the software behind customer bookings and field operations.
             My contributions span the shared Convex backend, payment recovery,
-            two-way CRM integrations, and mobile API compatibility.
+            digitally signed offline payment confirmation, two-way CRM integrations,
+            and mobile API compatibility.
           </p>
           <ul className="tags" role="list" aria-label="Technologies">
             {experience.stack.map((technology) => <li key={technology}>{technology}</li>)}
@@ -79,6 +82,7 @@ export default function CleanFanaticsExperiencePage() {
           <p>Repository figures cover 29 May–19 October 2026. The booking count describes activity on the website.</p>
         </div>
       </header>
+      <OfflinePaymentFlow />
       <section className="case-section" aria-labelledby="contributions">
         <h2 id="contributions">Selected engineering contributions</h2>
         <ul className="case-checks experience-workstreams" role="list">

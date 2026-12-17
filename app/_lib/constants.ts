@@ -18,6 +18,7 @@ export const experience = {
   summary:
     "I build and maintain the API integrations behind booking, checkout, payments, and customer accounts, and connect the tools used by staff, partners, administrators, and inspectors.",
   highlights: [
+    "Built a QR-based payment confirmation flow that lets field staff verify a backend-signed receipt while their delivery app is offline, using the customer’s internet connection.",
     "Kept installed mobile app versions compatible through additive API contracts and server-side feature gates.",
     "Maintained deployment configuration, automated verification, and regression coverage. Improved recovery states and used caching and deferred loading to make account and catalogue workflows more resilient.",
     "Worked with product, operations, data, and integration teams and trained both staff and external partners on new workflows.",
