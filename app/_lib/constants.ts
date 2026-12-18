@@ -18,9 +18,10 @@ export const experience = {
   summary:
     "I build and maintain the API integrations behind booking, checkout, payments, and customer accounts, and connect the tools used by staff, partners, administrators, and inspectors.",
   highlights: [
+    "Added regression coverage for payment recovery, recurring-plan scheduling, and Convex data-access changes. A 102-partner local fixture verified 86.5% fewer movement-query read bytes.",
     "Built a QR-based payment confirmation flow that lets field staff verify a backend-signed receipt while their delivery app is offline, using the customer’s internet connection.",
     "Kept installed mobile app versions compatible through additive API contracts and server-side feature gates.",
-    "Maintained deployment configuration, automated verification, and regression coverage. Improved recovery states and used caching and deferred loading to make account and catalogue workflows more resilient.",
+    "Maintained deployment configuration and automated verification. Improved recovery states and used caching and deferred loading to make account and catalogue workflows more resilient.",
     "Worked with product, operations, data, and integration teams and trained both staff and external partners on new workflows.",
   ],
   stats: [
@@ -30,6 +31,14 @@ export const experience = {
   ],
   stack: ["TypeScript", "React", "Next.js", "React Native", "Expo", "Node.js", "Convex"],
 };
+
+export const testingTools = [
+  { name: "Selenium", application: "Web UI automation for customer checkout, status feedback, and confirmation QR display." },
+  { name: "TestNG", application: "Java test suites and data-driven cases for matching or altered payment amounts and signatures." },
+  { name: "Appium", application: "Mobile UI automation for QR display, scanning, and verification in airplane mode." },
+  { name: "REST Assured", application: "Automated API assertions for payment creation, webhook validation, and repeated transaction references." },
+  { name: "Postman", application: "API collections, request validation, and assertions across payment flows." },
+] as const;
 
 export const skillGroups = [
   {
@@ -51,7 +60,7 @@ export const skillGroups = [
     title: "Product & quality",
     description: "Ship web and mobile workflows with contract and integration tests.",
     core: ["TypeScript", "React", "Next.js", "React Native"],
-    supporting: ["Contract testing", "Integration testing"],
+    supporting: ["Contract testing", "Integration testing", ...testingTools.map(({ name }) => name)],
   },
 ] as const;
 

@@ -297,6 +297,13 @@ svg { flex: none; }
 .experience-highlights { padding-left: 18px; margin-block: 13px 17px; color: var(--muted); }
 .experience-highlights li { padding-left: 2px; margin-bottom: 6px; }
 .experience-highlights li::marker { color: var(--accent); }
+.experience-testing-tools { margin-top: 14px; }
+.experience-testing-tools .text-link { margin-bottom: 5px; color: var(--accent); }
+.experience-testing-tools .text-link:hover { text-decoration: underline; }
+.experience-testing-tools .tags li {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  font-size: .82rem;
+}
 .experience-stats { grid-column: 1 / -1; display: grid; grid-template-columns: var(--experience-columns); border-top: 1px solid var(--line); }
 .experience-stats > div { display: grid; align-content: start; gap: 5px; padding: 19px clamp(20px, 3.4vw, 38px); }
 .experience-stats div + div { border-left: 1px solid var(--line); }

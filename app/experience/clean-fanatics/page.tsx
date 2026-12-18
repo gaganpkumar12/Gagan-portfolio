@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness } from "lucide-react";
 import { experience } from "../../_lib/constants";
 import OfflinePaymentFlow from "./OfflinePaymentFlow";
+import TestingContributions from "./TestingContributions";
 import "./offline-payment.css";
+import "./testing-contributions.css";
 
 export const metadata: Metadata = {
   title: "Software Engineering at Clean Fanatics",
-  description: "Gagan Prasanna’s work at Clean Fanatics across booking systems, offline payment confirmation, CRM integrations, mobile releases, and engineering quality.",
+  description: "Gagan Prasanna’s work at Clean Fanatics across booking systems, offline payment confirmation, CRM integrations, testing automation, and backend performance.",
 };
 
 const auditMetrics = [
@@ -40,7 +42,6 @@ const contributions = [
 ];
 
 const delivery = [
-  "Added regression tests alongside implementation. The native review rollout covered three explicit native and fallback scenarios across seven test or contract files.",
   "Documented architecture decisions, source-of-truth boundaries, provider responsibilities, and the steps needed to hand off cross-system changes.",
   "Trained internal staff and external partners on their application workflows and how work passes between the two groups.",
 ];
@@ -63,7 +64,7 @@ export default function CleanFanaticsExperiencePage() {
             I work on the software behind customer bookings and field operations.
             My contributions span the shared Convex backend, payment recovery,
             digitally signed offline payment confirmation, two-way CRM integrations,
-            and mobile API compatibility.
+            mobile API compatibility, regression coverage, and backend performance testing.
           </p>
           <ul className="tags" role="list" aria-label="Technologies">
             {experience.stack.map((technology) => <li key={technology}>{technology}</li>)}
@@ -82,6 +83,7 @@ export default function CleanFanaticsExperiencePage() {
           <p>Repository figures cover 29 May–19 October 2026. The booking count describes activity on the website.</p>
         </div>
       </header>
+      <TestingContributions />
       <OfflinePaymentFlow />
       <section className="case-section" aria-labelledby="contributions">
         <h2 id="contributions">Selected engineering contributions</h2>
@@ -95,7 +97,7 @@ export default function CleanFanaticsExperiencePage() {
         </ul>
       </section>
       <section className="case-section" aria-labelledby="delivery">
-        <h2 id="delivery">Testing and delivery</h2>
+        <h2 id="delivery">Engineering delivery</h2>
         <ul className="experience-highlights experience-detail-checks">
           {delivery.map((detail) => <li key={detail}>{detail}</li>)}
         </ul>
