@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
-import { experience } from "../_lib/constants";
+import { experience, testingTools } from "../_lib/constants";
 import Reveal from "./Reveal";
 
 export default function ExperienceSection() {
@@ -29,6 +29,14 @@ export default function ExperienceSection() {
             <ul role="list" className="tags" aria-label="Technologies">
               {experience.stack.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
+            <div className="experience-testing-tools">
+              <Link className="text-link" href={`${experience.href}#testing`}>
+                Testing &amp; QA automation <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+              <ul role="list" className="tags" aria-label="Testing tools">
+                {testingTools.map(({ name }) => <li key={name}>{name}</li>)}
+              </ul>
+            </div>
           </div>
           <dl className="experience-stats">
             {experience.stats.map(({ value, label }) => (
