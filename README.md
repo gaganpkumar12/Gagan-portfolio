@@ -1,6 +1,6 @@
 # Gagan Prasanna’s portfolio
 
-A Next.js portfolio for [gaganpkumar.me](https://www.gaganpkumar.me). It includes three engineering case studies, production experience at Clean Fanatics, and a downloadable résumé.
+A Next.js portfolio for [gaganpkumar.me](https://www.gaganpkumar.me). It includes six engineering case studies, production experience at Clean Fanatics, and a downloadable résumé.
 
 ## Run locally
 
@@ -16,6 +16,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run bu
 ## Update the content
 
 - Edit `app/_lib/constants.ts` for project details, experience, skills, and contact links.
+- The three new case studies include public Markdown and synthetic invoice evidence in `public/fieldnotes/`. Keep the downloads in sync with the case studies.
 - Project IDs generate the case-study routes at `/work/<project-id>`.
 - `public/demos/` contains the browser-only editions of Settlement Lab, Gateway Lab, and rollout.dev. Settlement Lab uses synthetic replay data, Gateway Lab uses captured local traces, and rollout.dev uses its sanitized release archive. The case studies load these editions without a backend.
 - Replace `public/resume/Gagan-Prasanna-Resume.pdf` when the résumé changes.

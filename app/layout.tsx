@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Gagan Prasanna",
     default: "Gagan Prasanna | Backend & Cloud Software Engineer",
   },
-  description: "Gagan Prasanna builds backend systems and cloud infrastructure. Explore case studies in payment reconciliation, AI infrastructure, and Kubernetes progressive delivery.",
+  description: "Gagan Prasanna builds backend systems and cloud infrastructure. Explore case studies in payment disputes, tenant recovery, invoice review, and cloud operations.",
   icons: {
     icon: [
       { url: "/imgs/logos/Favicon-G.svg", media: "(prefers-color-scheme: light)" },
