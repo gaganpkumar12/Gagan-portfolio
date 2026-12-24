@@ -1,0 +1,39 @@
+{
+  "invoices": 8,
+  "field_accuracy": {
+    "supplier": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "number": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "po": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "currency": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "total_cents": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "lines": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    }
+  },
+  "expected_findings": 7,
+  "missed_mismatches": [],
+  "additional_findings": [],
+  "required_review": 6
+}

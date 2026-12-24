@@ -2,26 +2,23 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowUpRight, Braces, Cloud, Database, GitBranch, Layers3, Pause, Play, Radio, Workflow,
+  ArrowUpRight, Braces, Cloud, Database, Receipt, Layers3, Pause, Play, Radio, Workflow,
 } from "lucide-react";
-import { portfolioProjects, profile } from "../_lib/constants";
+import { dispute, profile, restore } from "../_lib/constants";
 
 const panels = [
   { label: "PostgreSQL", context: "Data integrity", icon: Database, angle: -54, offset: -.14, tone: "green" },
   { label: "Kubernetes", context: "Progressive delivery", icon: Layers3, angle: 56, offset: .45, tone: "violet" },
   { label: "Kafka", context: "Event streaming", icon: Radio, angle: 8, offset: .92, tone: "blue" },
-  { label: "Rust", context: "Inference gateway", icon: Braces, angle: -106, offset: 1.0, tone: "peach" },
+  { label: "Rust", context: "Snapshot validation", icon: Braces, angle: -106, offset: 1.0, tone: "peach" },
   { label: "AWS", context: "Cloud infrastructure", icon: Cloud, angle: 130, offset: .64, tone: "blue" },
   { label: "Argo Rollouts", context: "Canary release gates", icon: Workflow, angle: -164, offset: -.36, tone: "green" },
 ];
 
-const featured = portfolioProjects.flatMap((project) => {
-  switch (project.theme) {
-    case "ledger": return [{ project, title: "Settlement replay", caption: "deliveries verified against a SQL oracle" }];
-    case "release": return [{ project, title: "Canary rollback", caption: "to restore stable-only traffic" }];
-    default: return [];
-  }
-});
+const featured = [
+  { project: dispute, title: "Dispute recovery", caption: "submission accepted in two attempts", icon: Receipt },
+  { project: restore, title: "Tenant restore", caption: "concurrent writes in the isolation test", icon: Database },
+];
 
 export default function HeroOrbit() {
   return (
@@ -64,10 +61,10 @@ export default function HeroOrbit() {
           ))}
         </div>
       </div>
-      {featured.map(({ project, title, caption }) => (
+      {featured.map(({ project, title, caption, icon: Icon }) => (
         <Link key={project.id} className={`orbit-feature orbit-feature-${project.theme}`} href={`/work/${project.id}`}>
           <span className="orbit-feature-icon">
-            {project.theme === "ledger" ? <Database size={18} aria-hidden="true" /> : <GitBranch size={18} aria-hidden="true" />}
+            <Icon size={18} aria-hidden="true" />
           </span>
           <ArrowUpRight className="orbit-feature-arrow" size={16} aria-hidden="true" />
           <span className="orbit-feature-title">{title}</span>

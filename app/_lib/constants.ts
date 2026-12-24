@@ -66,19 +66,16 @@ export const skillGroups = [
 
 type Fact = { value: string; label: string };
 
-export type Project = {
+type CaseStudy = {
   id: string;
   title: string;
   category: string;
-  theme: "ledger" | "gateway" | "release";
   premise: string;
   summary: string;
-  repository: string;
   stack: string[];
   metric: Fact;
   demo: {
     name: string;
-    path: string;
     mode: string;
     description: string;
     highlights: Fact[];
@@ -89,7 +86,17 @@ export type Project = {
   scope: string;
 };
 
-export const portfolioProjects: Project[] = [
+export type Project = CaseStudy & {
+  theme: "ledger" | "gateway" | "release";
+  repository: string;
+  demo: CaseStudy["demo"] & { path: string };
+};
+
+export type FieldNote = CaseStudy & {
+  theme: "dispute" | "restore" | "invoice";
+};
+
+export const labProjects: Project[] = [
   {
     id: "settlement-reconciliation",
     repository: `${profile.github}/settlement-reconciliation`,
@@ -203,3 +210,89 @@ export const portfolioProjects: Project[] = [
     scope: "The live rollback ran in a local Kubernetes lab. The healthy rollout held at 5% under the standard policy because sample counts fell short. Healthy promotion through 25% and 100% remains unverified.",
   },
 ];
+
+export const dispute: FieldNote = {
+  id: "payment-dispute-operations",
+  title: "Payment Dispute Operations",
+  category: "Payment infrastructure",
+  theme: "dispute",
+  premise: "What happens when a worker crashes after the processor accepts a dispute response?",
+  summary: "I built a Spring Boot service that freezes the evidence a reviewer approved and recovers the processor’s receipt if a worker loses it. That keeps a retry from submitting the response twice.",
+  stack: ["Java 21", "Spring Boot", "PostgreSQL", "Testcontainers"],
+  metric: { value: "1", label: "submission accepted by the simulated processor" },
+  demo: {
+    name: "Recovering the receipt",
+    mode: "Annotated audit replay",
+    description: "Step through the five events. At the first attempt the processor has a receipt, but the local case still reads QUEUED.",
+    highlights: [
+      { value: "3", label: "deliveries of the same dispute" },
+      { value: "2", label: "worker attempts" },
+    ],
+  },
+  flow: ["Record events", "Freeze evidence", "Submit packet", "Save receipt"],
+  design: "A refund can change while an operator reviews a dispute. I store each event and its case update in one PostgreSQL transaction. Approval checks the reviewed facts against their latest revisions under a payment-specific lock. Once approved, the packet and its submission key stay fixed across retries.",
+  checks: [
+    { title: "Reject stale evidence", description: "Three deliveries opened one case. A settled refund at revision 2 arrived before a pending update at revision 1. The older update could not reverse it. Approving the stale view returned HTTP 409, prompting a fresh review." },
+    { title: "Interrupt the worker", description: "I stopped the worker just after the simulated processor saved its receipt. When the ten-second lease expired, another worker retried the same key and packet. Only the current attempt could close the job." },
+    { title: "Match the receipt", description: "The processor checks for an existing receipt before enforcing the deadline, so a late retry can recover an on-time acceptance. I checked the receipt against the processor ledger and the submitted evidence against the approved packet." },
+  ],
+  scope: "The demo uses a local processor simulator and a shared database. Recovery depends on the processor durably associating a key and packet with a receipt. A live integration would also need authenticated events, reviewer identity and access controls.",
+};
+
+export const restore: FieldNote = {
+  id: "single-tenant-restore",
+  title: "Single-Tenant Backup and Restore",
+  category: "Data recovery",
+  theme: "restore",
+  premise: "Can one tenant recover a deleted project while another keeps editing a project with the same ID?",
+  summary: "I built a Rust snapshot tool and a Spring Boot service that lets an operator preview conflicts and restore selected records. The demo recovered a project, task and comment while preserving newer edits.",
+  stack: ["Spring Boot", "PostgreSQL", "Rust"],
+  metric: { value: "135", label: "concurrent writes by tenant B in one CI run" },
+  demo: {
+    name: "A selective restore",
+    mode: "Recovery walkthrough",
+    description: "Follow the same four records through the dry run, a worker crash and a restart. The operator selected only one of the two comments.",
+    highlights: [
+      { value: "3", label: "selected records restored in tenant A" },
+      { value: "0", label: "unexpected changes in tenant B" },
+    ],
+  },
+  flow: ["Validate snapshot", "Preview changes", "Check revisions", "Restore parents first"],
+  design: "My Rust CLI exports and validates the snapshot offline. The API stages it by tenant and job, checks IDs and parent relationships, then shows the proposed changes. I use the tenant and record ID together for each lookup. Applying the plan rechecks the revisions seen at preview and rejects selections that omit a required parent.",
+  checks: [
+    { title: "Restart after a crash", description: "I killed the worker after its first tentative write. PostgreSQL rolled back the queue claim, restored rows and outcomes together. The job stayed queued and the next worker recovered the saved selection." },
+    { title: "Preserve a newer edit", description: "In a separate run I renamed the project after preview. Applying the old plan returned VERSION_CONFLICT and kept the newer name." },
+    { title: "Check tenant isolation", description: "Tenant B kept editing a project with the same ID. I compared B’s final snapshot, including revisions, with the expected result of all 135 acknowledged writes. Every record matched." },
+  ],
+  scope: "The demo targets trusted snapshots of up to 10,000 records. Each selected batch runs in one transaction and serializes writes for the target tenant. The concurrent write count describes a single run. Production use would require managed identity, authenticated backups and protected storage.",
+};
+
+export const invoice: FieldNote = {
+  id: "invoice-po-review",
+  title: "Purchase Order and Invoice Review",
+  category: "Document processing",
+  theme: "invoice",
+  premise: "The invoice billed eight units. The receipt showed three. Where did the mismatch come from?",
+  summary: "I built a review workbench that connects each discrepancy to the exact line on a scanned invoice. Reviewers can inspect the source, distinguish unreadable fields from billing errors and record a decision.",
+  stack: ["Python", "PostgreSQL", "Tesseract", "TF-IDF", "Pydantic", "Flask"],
+  metric: { value: "7/7", label: "labeled findings detected across eight synthetic invoices" },
+  demo: {
+    name: "Eight billed, three received",
+    mode: "Review workbench · INV-7003",
+    description: "The highlighted BOLT42 line shows eight units at $10 each. The $80 total adds up, but only three units arrived. The receipt check flags the discrepancy for review.",
+    highlights: [
+      { value: "6/8", label: "invoices routed to review" },
+      { value: "0", label: "extra findings" },
+    ],
+  },
+  flow: ["Rasterize pages", "Extract fields", "Compare records", "Review evidence"],
+  design: "I separated extraction from reconciliation. Tesseract reads each page and a local TF-IDF classifier maps headers to fields. Pydantic validates values, quotes and bounding boxes. Deterministic rules check duplicates, quantities, prices and totals in integer minor units. A reviewer records the decision, time and reason.",
+  checks: [
+    { title: "Leave uncertainty visible", description: "An obscured total on INV-7004 stayed empty and triggered a missing-field finding. The expected label was empty too. Even invoices that pass every check require human approval." },
+    { title: "Recover interrupted jobs", description: "The service stores each PDF before extraction. After a six-minute lease expires, another worker can reclaim the job. The attempt number prevents stale writes, and three failed attempts surface a failed case." },
+    { title: "Score the results", description: "Each of six fields matched on all eight invoices, including the correct abstention. The line-item check required every SKU, quantity and unit price in order. Six documents accounted for seven findings, with none missed or added." },
+  ],
+  scope: "The evaluation covers eight synthetic invoices, two layouts and one two-page example. It uses English headers, whole units and two-decimal currencies. Other suppliers, taxes, discounts and split receipts need further evaluation.",
+};
+
+export const portfolioProjects = [dispute, restore, invoice, ...labProjects];

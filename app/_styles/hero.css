@@ -292,10 +292,10 @@
   color: #23261b;
 }
 .orbit-icon svg { width: clamp(12px, 1.5cqi, 17px); height: auto; }
-.orbit-icon-green, .orbit-feature-ledger .orbit-feature-icon { background: #d6e8b8; }
+.orbit-icon-green, .orbit-feature-dispute .orbit-feature-icon { background: #d6e8b8; }
 .orbit-icon-violet { background: #ddd0ed; }
 .orbit-icon-blue { background: #c9dcf1; }
-.orbit-icon-peach, .orbit-feature-release .orbit-feature-icon { background: #eddcbd; }
+.orbit-icon-peach, .orbit-feature-restore .orbit-feature-icon { background: #eddcbd; }
 
 .orbit-connections {
   position: absolute;
@@ -323,8 +323,8 @@
   transition: rotate .25s ease, translate .25s ease;
 }
 .orbit-feature:is(:hover, :focus-visible) { rotate: 0deg; translate: 0 -3px; }
-.orbit-feature-ledger { inset: -34% auto auto 3.8%; rotate: -7deg; }
-.orbit-feature-release { inset: -13% 3.8% auto auto; rotate: 8deg; }
+.orbit-feature-dispute { inset: -34% auto auto 3.8%; rotate: -7deg; }
+.orbit-feature-restore { inset: -13% 3.8% auto auto; rotate: 8deg; }
 .orbit-feature-arrow { position: absolute; top: 15px; right: 13px; color: var(--muted); }
 .orbit-feature-title { margin-top: 5px; font-size: .83rem; font-weight: 800; line-height: 1.22; }
 .orbit-feature-value { font: 800 clamp(1.42rem, 2.31cqi, 1.85rem)/1.04 var(--font-body); letter-spacing: -.055em; }

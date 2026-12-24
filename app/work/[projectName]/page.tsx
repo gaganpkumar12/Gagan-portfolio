@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Github } from "lucide-react";
 import { portfolioProjects } from "../../_lib/constants";
+import { DisputeReplay, RestoreTree } from "../../_components/FieldnoteEvidence";
+import { InvoiceScreen } from "../../_components/Fieldnotes";
 import "../../_styles/project-case.css";
 
 type RouteProps = { params: Promise<{ projectName: string }> };
@@ -27,6 +29,7 @@ export default async function ProjectPage({ params }: RouteProps) {
   if (!project) notFound();
 
   const { demo } = project;
+  const isLab = "repository" in project;
   const index = portfolioProjects.indexOf(project);
   const nextProject = portfolioProjects[(index + 1) % portfolioProjects.length];
 
@@ -47,14 +50,21 @@ export default async function ProjectPage({ params }: RouteProps) {
             </ul>
             <div className="project-case-actions">
               <a className="button project-case-primary" href="#demo">
-                Try the interface <ArrowDown size={17} aria-hidden="true" />
+                {isLab ? "Try the interface" : "Explore the demo"} <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <a className="button button-outline" href={project.repository}>
-                <Github size={17} aria-hidden="true" /> View source on GitHub
-              </a>
+              {isLab ? (
+                <a className="button button-outline" href={project.repository}>
+                  <Github size={17} aria-hidden="true" /> View source on GitHub
+                </a>
+              ) : (
+                <a className="button button-outline" href={`/fieldnotes/copy/${project.id}.md`} download>
+                  <Download size={17} aria-hidden="true" /> Download case study
+                </a>
+              )}
             </div>
           </div>
           <aside className="project-proof" aria-label="Verified outcomes">
+            {!isLab && <p className="eyebrow">Synthetic demo results</p>}
             <dl className="project-proof-lead">
               <dt>{project.metric.label}</dt>
               <dd>{project.metric.value}</dd>
@@ -77,11 +87,27 @@ export default async function ProjectPage({ params }: RouteProps) {
               <h2 id="demo-title">{demo.name}</h2>
               <p>{demo.description}</p>
             </div>
-            <a className="button button-outline" href={demo.path} target="_blank" rel="noopener">
-              Open in a new tab <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            {"path" in demo && (
+              <a className="button button-outline" href={demo.path} target="_blank" rel="noopener">
+                Open in a new tab <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+            {project.theme === "invoice" && (
+              <a className="button button-outline" href="/fieldnotes/assets/reference-report.json" download>
+                <Download size={16} aria-hidden="true" /> Evaluation report (JSON)
+              </a>
+            )}
           </div>
-          <iframe className="project-demo-frame" src={demo.path} title={`${demo.name} interactive interface`} loading="lazy" />
+          {"path" in demo && (
+            <iframe className="project-demo-frame" src={demo.path} title={`${demo.name} interactive interface`} loading="lazy" />
+          )}
+          {project.theme === "dispute" && <DisputeReplay />}
+          {project.theme === "restore" && <RestoreTree />}
+          {project.theme === "invoice" && (
+            <a href="/fieldnotes/assets/partial-delivery.png" target="_blank" rel="noopener" aria-label="Open full-size invoice screenshot in a new tab">
+              <InvoiceScreen />
+            </a>
+          )}
         </section>
 
         <section className="case-section">

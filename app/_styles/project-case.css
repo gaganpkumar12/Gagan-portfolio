@@ -22,7 +22,7 @@
 
 .project-case-header { padding-block: clamp(5px, 2vw, 16px) clamp(30px, 5vw, 58px); }
 .project-case-header h1 { font-size: clamp(2.6rem, 5.8vw, 5.55rem); }
-.project-case-header .eyebrow, .project-demo .eyebrow { color: var(--accent); }
+.project-case-header .eyebrow, .project-demo-intro .eyebrow { color: var(--accent); }
 
 .project-case-actions {
   display: flex;
@@ -85,3 +85,24 @@
   }
   .project-demo-intro .button { min-height: 42px; }
 }
+
+.project-case--dispute {
+  --case-tone: #994621;
+  --case-bright: #ffc28e;
+  --case-panel: #31211c;
+}
+.project-case--restore {
+  --case-tone: #315381;
+  --case-bright: #bad7ff;
+  --case-panel: #122544;
+}
+.project-case--invoice {
+  --case-tone: #14605c;
+  --case-bright: #a7efdf;
+  --case-panel: #112e32;
+}
+.project-proof .eyebrow {
+  color: var(--case-bright);
+  padding: clamp(19px, 4vw, 36px) clamp(19px, 4vw, 36px) 0;
+}
+.project-proof .eyebrow + .project-proof-lead { padding-top: 16px; }
