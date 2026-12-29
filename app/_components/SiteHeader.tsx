@@ -19,8 +19,6 @@ export default function SiteHeader() {
     const bar = header.current;
     if (!bar) return;
     bar.classList.remove("header-hidden");
-    if (open) return;
-
     let lastY = window.scrollY;
     let travel = 0;
     const scroll = () => {
@@ -29,6 +27,8 @@ export default function SiteHeader() {
       const y = Math.max(0, Math.min(window.scrollY, maxY));
       const delta = y - lastY;
       lastY = y;
+      bar.classList.toggle("header-scrolled", y > 12);
+      if (open) return;
       if (delta * travel < 0) travel = 0;
       travel += delta;
       if (y <= bar.offsetHeight || travel < -8) {
@@ -37,6 +37,7 @@ export default function SiteHeader() {
         bar.classList.add("header-hidden");
       }
     };
+    scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     return () => window.removeEventListener("scroll", scroll);
   }, [open, pathname]);
