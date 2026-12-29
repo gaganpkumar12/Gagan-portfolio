@@ -6,7 +6,7 @@ I restored a deleted project, task and comment while a second tenant kept editin
 
 ## The problem
 
-Deleting a project also removes its tasks and comments from the live view. Restoring a whole snapshot could bring back an unwanted comment or overwrite work done after the backup. In a shared database, even the project ID can match a record owned by another tenant.
+An agency deletes a project along with its tasks and comments. Rolling the shared database back to yesterday would erase work across every account. Even a lookup by project ID can reach the wrong customer if two accounts use the same ID.
 
 ## What I built
 
@@ -31,3 +31,7 @@ The restarted worker restored three selected records, left the optional comment 
 ## Limits
 
 The demo targets snapshots of up to 10,000 records and applies one selected batch per transaction. Writes for the target tenant serialize while that transaction runs. The 135 writes describe one concurrent run and do not establish a throughput rate. The CLI assumes a trusted operator backup. Managed identity, backup authenticity and protected external storage are production requirements.
+
+## What I’d measure in a pilot
+
+I’d time each request from the first support ticket to customer confirmation and audit every change outside the selected records.

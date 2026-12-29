@@ -24,7 +24,7 @@ export default function ProjectsSection() {
                     <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
                   </div>
                   <h3>{project.title}</h3>
-                  <p className="project-premise">{project.premise}</p>
+                  <p className="project-premise">{project.summary}</p>
                   <ul role="list" className="tags" aria-label="Technologies">
                     {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
                   </ul>
