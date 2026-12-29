@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86 -78 172 156" fill="none">
+  <defs>
+    <g id="rays" stroke-linecap="round">
+      <path d="M0-19V-45M0-52V-54M9-26L14-42M17-51L19-57" stroke="#da9e48" stroke-width="1.65"/>
+      <path d="M12-17L21-29M25-35L26-36" stroke="#6aafd4" stroke-width="1.8"/>
+    </g>
+    <path id="spark" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#e4aa52"/>
+  </defs>
+  <g transform="rotate(-8)">
+    <use href="#rays"/><use href="#rays" transform="rotate(45) scale(.86)"/>
+    <use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(135) scale(.74)"/>
+    <use href="#rays" transform="rotate(180) scale(.96)"/><use href="#rays" transform="rotate(225) scale(.85)"/>
+    <use href="#rays" transform="rotate(270) scale(1.05)"/><use href="#rays" transform="rotate(315) scale(.8)"/>
+  </g>
+  <use href="#spark" transform="translate(49 -46) scale(1.12)"/>
+  <use href="#spark" transform="translate(61 -34) scale(.51)"/>
+  <use href="#spark" transform="translate(-56 31) scale(.81)"/>
+  <use href="#spark" transform="scale(1.5)"/>
+  <g fill="#79badb"><circle cx="-62" cy="-21" r="2"/><circle cx="57" cy="7" r="1.8"/><circle cx="30" cy="49" r="2"/></g>
+</svg>
