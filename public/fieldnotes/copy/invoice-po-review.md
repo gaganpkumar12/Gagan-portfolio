@@ -18,6 +18,14 @@ I kept interpretation and reconciliation separate. The classifier can leave an a
 
 ![Original review screen for INV-7003 showing 8 units billed against 3 received.](https://gaganpkumar.me/fieldnotes/assets/partial-delivery.png)
 
+## A warehouse correction during review
+
+Two independent browser sessions opened INV-7001 with four units billed against ten received. The warehouse corrected the receipt to zero. Both approval attempts returned HTTP 409. Reviewers kept their draft notes and could follow the revised finding back to the source page.
+
+![Corrected review with four units billed and none received.](https://gaganpkumar.me/fieldnotes/assets/stale-review.png)
+
+A correction from ten to zero and back to ten still requires a fresh review. Identical retries and changes to unrelated lines leave the form usable. Order and receipt changes serialize with the decision. A concurrent first receipt invalidated an older form, and two fresh reviewers racing to decide produced one final decision.
+
 ## Failure and recovery
 
 The obscured total in INV-7004 stayed empty and raised a missing-field finding. The reviewer can inspect the scan and record a decision with a name, time and reason. Even a matched invoice needs human approval.

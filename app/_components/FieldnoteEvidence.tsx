@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Database, FileText, Folder, MessageSquare
 
 const events = [
   { state: "Open", title: "Case opened", detail: "Three deliveries of one dispute resolve to a single case.", packet: "Awaiting review" },
-  { state: "Queued", title: "Evidence frozen", detail: "Approval locks the reviewed evidence and queues the packet for submission.", packet: "Approved packet" },
+  { state: "Queued", title: "Evidence approved", detail: "Approval queues the reviewed packet. A new refund before the first worker claim would reopen review.", packet: "Approved packet" },
   { state: "Attempt 1", title: "Worker interrupted", detail: "The processor accepted the packet. The worker crashed before saving the receipt.", packet: "Packet accepted" },
   { state: "Attempt 2", title: "Receipt recovered", detail: "After the lease expires, a second worker retries the same key and retrieves the original receipt.", packet: "Same key retried" },
   { state: "Submitted", title: "Submission confirmed", detail: "The current attempt records the receipt and closes the job. Two attempts produced one acceptance.", packet: "Receipt saved" },
