@@ -5,6 +5,7 @@ import {
   ArrowUpRight, Braces, Cloud, Database, Receipt, Layers3, Pause, Play, Radio, Workflow,
 } from "lucide-react";
 import { dispute, profile, restore } from "../_lib/constants";
+import portrait from "../../public/imgs/portfolio/gagan-studio-portrait.webp";
 
 const panels = [
   { label: "PostgreSQL", context: "Data integrity", icon: Database, angle: -54, offset: -.14, tone: "green" },
@@ -37,11 +38,9 @@ export default function HeroOrbit() {
           <span className="orbit-track" aria-hidden="true" />
           <div className="orbit-portrait">
             <Image
-              src="/imgs/portfolio/gagan-studio-portrait.webp"
+              src={portrait}
               alt={`Portrait of ${profile.name}`}
               preload
-              width={960}
-              height={1200}
               sizes="(max-width: 700px) 94vw, (max-width: 1000px) 70vw, 672px"
             />
           </div>
