@@ -26,7 +26,11 @@
 @media (max-width: 780px) {
   .header-actions:has(.winter-toggle) { gap: 2px; }
 }
-@media (max-width: 435px) {
+@media (min-width: 425px) and (max-width: 484px) {
+  .winter-toggle { width: 34px; padding: 0; }
+  .winter-toggle span { display: none; }
+}
+@media (max-width: 424px) {
   .header-inner:has(.winter-toggle) .brand-name {
     position: absolute;
     width: 1px;
@@ -35,8 +39,12 @@
     clip-path: inset(50%);
   }
 }
+@media (max-width: 348px) {
+  .winter-toggle { width: 35px; padding: 0; }
+  .winter-toggle span { display: none; }
+}
 
-/* The canvas is mounted only on the homepage during the winter event. */
+/* Keep the winter palette scoped to pages with the seasonal layer enabled. */
 :root:has(.winter-sky) {
   --paper: #f3f8fc;
   --surface: #fff;
@@ -64,8 +72,8 @@
 body:has(.winter-sky) {
   isolation: isolate;
   background-image:
-    radial-gradient(ellipse 53% 74% at 0% 36%, var(--sky-glow), transparent),
-    radial-gradient(ellipse 46% 68% at 99% 64%, var(--sky-glow), transparent),
+    radial-gradient(ellipse 53% 63% at 0% 36%, var(--sky-glow), transparent),
+    radial-gradient(ellipse 46% 55% at 99% 44%, var(--sky-glow), transparent),
     linear-gradient(var(--sky-light), transparent);
   background-repeat: no-repeat;
   background-size: 100% min(110svh, 76rem);
@@ -76,6 +84,8 @@ body:has(.winter-sky) {
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Browser toolbars change height mid-swipe. Keep the same snow field. */
+  height: 100lvh;
   pointer-events: none;
 }
 
@@ -91,19 +101,6 @@ body:has(.winter-sky) .toolkit-card-backend {
 }
 body:has(.winter-sky) .hero-specialty { color: var(--hero-accent); }
 body:has(.winter-sky) .hero-hanger { --hanger-glow: #69bcf7; }
-@media (max-width: 780px) {
-  body:has(.winter-sky) .hero-hanger { bottom: calc(-1 * (var(--hanger-link-size) + 15px)); }
-}
-@media (max-width: 365px) {
-  body:has(.winter-sky) .orbit-portrait img {
-    width: 97cqi;
-    height: auto;
-    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-      linear-gradient(#000 82%, transparent);
-    mask-composite: intersect;
-  }
-}
-
 body:has(.winter-sky) .hero::before,
 body:has(.winter-sky) .hero::after {
   content: "";
@@ -139,85 +136,99 @@ body:has(.winter-sky) .hero::before {
   body:has(.winter-sky) .hero::after { top: 1.8%; width: 40px; }
 }
 
-/* Attach each drift to its moving surface, including the swinging links. */
-body:has(.winter-sky) .project-link { position: relative; }
-body:has(.winter-sky) :where(.orbit-feature, .hero-social-link, .project-link, .fieldnotes article)::after {
-  content: "";
+/* Preserve each project's accent while letting the snow show through. */
+body:has(.winter-sky) .project-case {
+  background: radial-gradient(ellipse 95% 530px at 78% 0, color-mix(in srgb, var(--case-tone) 9%, transparent), transparent);
+}
+body:has(.winter-sky) .case-checks {
+  margin-top: 26px;
+  row-gap: 24px;
+}
+body:has(.winter-sky) :is(.payment-sequence, .testing-benchmark) { margin-top: 28px; }
+body:has(.winter-sky) .payment-sequence { margin-bottom: 24px; }
+body:has(.winter-sky) :is(.toolkit-grid, .fieldnotes, .project-grid, .payment-trust-grid) { row-gap: 24px; }
+body:has(.winter-sky) .fieldnotes { margin-bottom: 24px; }
+body:has(.winter-sky) .section-heading { margin-bottom: 28px; }
+body:has(.winter-sky) :is(.experience-card, .project-proof, .testing-benchmark) { overflow: visible; }
+:where(:not(.hero-social-link, .orbit-feature)):has(> .winter-bank) { position: relative; }
+
+.winter-bank {
   position: absolute;
-  z-index: 1;
   pointer-events: none;
+  z-index: 1;
+  top: -20px;
   left: 1px;
-  right: 1px;
-  height: 24px;
-  bottom: calc(100% - 9px);
-  background: url("/imgs/winter/drift.svg") center / 100% 100% no-repeat;
+  width: calc(100% - 2px);
+  height: 28px;
+  overflow: visible;
   filter: drop-shadow(0 2px 2px #3979b040);
-  transform-origin: center 80%;
-  animation: gather-snow 12s ease-out both;
+  stroke: #9dc3df;
+  stroke-width: .8;
 }
-body:has(.winter-sky) .hero-social-link::after {
-  background-image: url("/imgs/winter/cap.svg");
-  height: 18px;
-  bottom: calc(100% - 7px);
-  left: -4px;
-  right: -4px;
-  animation-duration: 8s;
-}
-body:has(.winter-sky) :is(.hero-hanger-linkedin .hero-social-link, .orbit-feature-restore, .fieldnotes article:nth-child(2), .project-grid li:nth-child(2) .project-link)::after {
-  scale: -1 1;
-  animation-delay: .65s;
-}
-body:has(.winter-sky) :where(.fieldnotes article, .project-link)::after {
-  height: 26px;
-  bottom: calc(100% - 10px);
-  animation-play-state: paused;
-}
-body:has(.winter-sky) :is(.fieldnotes article, .project-link).snow-settled::after {
-  animation-play-state: running;
-}
-body:has(.winter-sky) .featured-study::after {
-  background-size: 36% 100%, 65% 86%;
-  background-position: left bottom, right bottom;
-  background-image: url("/imgs/winter/drift.svg"), url("/imgs/winter/ridge.svg");
-}
-@keyframes gather-snow {
-  from { transform: scaleY(.63); }
-  35% { transform: scaleY(.85); }
-  to { transform: scaleY(1); }
-}
+.hero-social-link .winter-bank { left: -2px; width: calc(100% + 4px); }
 
-body:has(.winter-sky) :is(.orbit-feature-restore, .fieldnotes article:nth-child(3), .project-grid li:nth-child(2) .project-link)::after {
-  background-image: url("/imgs/winter/ridge.svg");
+.winter-powder {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
 }
-body:has(.winter-sky) :is(.project-grid li:last-child .project-link, .fieldnotes article:nth-child(2))::after {
-  background-size: 74% 100%, 28% 70%;
-  background-position: right bottom, left bottom;
-  background-image: url("/imgs/winter/ridge.svg"), url("/imgs/winter/drift.svg");
+.winter-powder i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 5px;
+  height: 5px;
+  background: white;
+  box-shadow: 0 1px 3px #5293cfa6;
+  border-radius: 50%;
 }
+.winter-powder i:nth-child(3n) { background: #a8d9fc; }
 
-/* A small spray of loose powder falls from the outside edge on contact. */
-@media (prefers-reduced-motion: no-preference) {
-  body:has(.winter-sky) :is(.project-link, .fieldnotes article, .hero-social-link, .orbit-feature):is(:hover, :focus-within)::before {
+/* Keep the illustrated drifts when physics and motion are disabled. */
+@media (prefers-reduced-motion: reduce) {
+  .winter-bank, .winter-powder { display: none; }
+  :has(> .winter-bank)::after {
     content: "";
     position: absolute;
+    z-index: 1;
     pointer-events: none;
-    z-index: 2;
-    top: 0;
-    left: 3px;
-    width: 5px;
-    height: 5px;
-    background: white;
-    border-radius: 50%;
-    border: 0;
-    box-shadow: -5px 6px 0 -1px #b3dcfa, 5px -6px 0 -1px white, 2px 11px 0 -1px white, -8px -3px 0 -1px #d6f1ff;
-    animation: shake-powder .75s ease-in both;
+    left: 1px;
+    right: 1px;
+    height: 24px;
+    bottom: calc(100% - 9px);
+    background: url("/imgs/winter/drift.svg") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 2px 2px #3979b040);
+  }
+  body:has(.winter-sky) .hero-social-link::after {
+    background-image: url("/imgs/winter/cap.svg");
+    height: 18px;
+    bottom: calc(100% - 7px);
+    left: -4px;
+    right: -4px;
+  }
+  body:has(.winter-sky) :is(.hero-hanger-linkedin .hero-social-link, .orbit-feature-restore, .fieldnotes article:nth-child(2), .project-grid li:nth-child(2) .project-link)::after {
+    scale: -1 1;
+  }
+  body:has(.winter-sky) :where(.fieldnotes article, .project-link)::after {
+    height: 26px;
+    bottom: calc(100% - 10px);
+  }
+  body:has(.winter-sky) .featured-study::after {
+    background-size: 36% 100%, 65% 86%;
+    background-position: left bottom, right bottom;
+    background-image: url("/imgs/winter/drift.svg"), url("/imgs/winter/ridge.svg");
+  }
+
+  body:has(.winter-sky) :is(.orbit-feature-restore, .fieldnotes article:nth-child(3), .project-grid li:nth-child(2) .project-link)::after {
+    background-image: url("/imgs/winter/ridge.svg");
+  }
+  body:has(.winter-sky) :is(.project-grid li:last-child .project-link, .fieldnotes article:nth-child(2))::after {
+    background-size: 74% 100%, 28% 70%;
+    background-position: right bottom, left bottom;
+    background-image: url("/imgs/winter/ridge.svg"), url("/imgs/winter/drift.svg");
   }
 }
-@keyframes shake-powder {
-  from { opacity: 0; transform: translate(0, -4px); }
-  15% { opacity: 1; transform: translate(-6px, -8px); }
-  to { opacity: 0; transform: translate(-16px, 45px) rotate(65deg); }
-}
 @media print {
-  .winter-sky, .winter-toggle { display: none; }
+  .winter-sky, .winter-toggle, .winter-powder, .winter-bank { display: none; }
 }

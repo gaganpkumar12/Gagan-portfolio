@@ -373,32 +373,73 @@
   .hero-orbit { --radius: clamp(6rem, 30cqi, 17rem); }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 780px) {
   .hero {
-    --hero-top: clamp(1.7rem, 5svh, 2.9rem);
-    --stage-min: clamp(16.4rem, 75cqi, 22rem);
-    min-height: min(44rem, calc(100svh - var(--header-height)));
+    --hero-top: clamp(1.65rem, 5svh, 3rem);
+    --stage-min: clamp(14rem, 38svh, 21rem);
+    min-height: min(51rem, calc(100svh - var(--header-height)));
   }
-  .hero h1 { font-size: clamp(1.9rem, 10.9cqi, 3.8rem); letter-spacing: -.054em; }
-  .hero-orbit {
-    --radius: clamp(5.1rem, 29cqi, 11.5rem);
-    --card-width: clamp(5.95rem, 27.5cqi, 8.3rem);
-    --card-height: clamp(2.65rem, 13.2cqi, 3.4rem);
-    --card-lift: 26px;
+  .hero h1 { font-size: min(12cqi, 4.4rem); letter-spacing: -.054em; }
+  .hero-specialty { margin-top: .1em; }
+  .hero-social-links { --hanger-link-size: clamp(36px, 11cqi, 42px); }
+  .hero-hanger { bottom: 65px; }
+  .hero-summary {
+    width: min(36ch, 82cqi - 74px);
+    margin-top: 19px;
+    min-height: 4.5em;
+    display: grid;
+    align-content: center;
+    font-size: clamp(.82rem, 3.8cqi, .94rem);
+    text-wrap: balance;
   }
-  .orbit-portrait img { height: 112%; max-width: min(97cqi, 30rem); }
-  .orbit-track { top: 66%; width: calc(2.1 * var(--radius)); height: 77px; }
-  .orbit-tilt { top: 65%; }
-  .orbit-panel:nth-child(n + 5) { display: none; }
+  .hero-actions { margin-top: 18px; }
+  .hero-actions .button { min-height: 44px; font-size: clamp(.74rem, 3.6cqi, .875rem); padding-inline: 11px; }
+  .hero-orbit { margin-top: 14px; --radius: min(32cqi, 12.5rem); }
+  .orbit-portrait img {
+    height: auto;
+    width: min(97cqi, 38rem);
+    max-width: 97cqi;
+    max-height: 115%;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(#000 82%, transparent);
+    mask-composite: intersect;
+  }
+  .orbit-track { top: 69%; width: calc(2.1 * var(--radius)); height: 77px; }
+  /* Four evenly spaced panels pass across the shoulders. Fade the rear
+     half on phones so no two labels stack at the edges of the orbit. */
+  .orbit-tilt { top: 72%; }
+  .orbit-tilt--back, .orbit-panel:nth-child(n + 5), .orbit-panel p span { display: none; }
+  .orbit-panel {
+    --phase: calc(var(--mobile-angle) + var(--orbit-turn));
+    --rise: calc(var(--depth) * 28px);
+    width: auto;
+    height: clamp(34px, 10cqi, 44px);
+    padding-inline: 7px 10px;
+    gap: 6px;
+    border-radius: 11px;
+    transform: translate(-50%, -50%) translateX(calc(sin(var(--phase)) * var(--radius))) translateY(var(--rise));
+  }
+  .orbit-panel:nth-child(1) { --mobile-angle: -42deg; }
+  .orbit-panel:nth-child(2) { --mobile-angle: 48deg; }
+  .orbit-panel:nth-child(3) { --mobile-angle: 138deg; }
+  .orbit-panel:nth-child(4) { --mobile-angle: 228deg; }
+  .orbit-panel strong { font-size: clamp(.7rem, 3.2cqi, .88rem); }
+  .orbit-tilt--front .orbit-panel { opacity: clamp(0, calc(var(--depth) * 3), 1); }
+  .orbit-pause { bottom: -42px; }
+  .hero-meta { padding-top: 9px; }
 }
-
-@media (max-width: 385px) {
+@media (max-width: 375px) {
   .hero-actions { gap: 6px; }
-  .hero-actions .button { gap: 5px; padding-inline: 7px; font-size: .745rem; }
+  .hero-actions .button { gap: 5px; padding-inline: 7px; }
   .hero-actions svg { width: 14px; height: 14px; }
 }
-
-@media (max-height: 735px) and (min-width: 701px) {
+@media (max-height: 720px) and (max-width: 780px) {
+  .hero { --hero-top: 24px; }
+  .hero-summary { margin-top: 14px; }
+  .hero-actions { margin-top: 14px; }
+  .hero-orbit { margin-top: 9px; }
+}
+@media (max-height: 735px) and (min-width: 781px) {
   .hero { --hero-top: clamp(1.25rem, 3.4svh, 2.2rem); --stage-min: clamp(15.75rem, 44.5svh, 20.3rem); }
   .hero h1 { font-size: clamp(2.45rem, min(7.5cqi, 9.8svh), 4.65rem); }
   .orbit-feature { padding: 11px 12px; }

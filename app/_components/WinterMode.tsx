@@ -21,36 +21,37 @@ function onVisibilityChange(checkDate: () => void) {
 }
 
 export default function WinterMode() {
-  const home = usePathname() === "/";
   const active = useSyncExternalStore(onVisibilityChange, isWinter, () => false);
-  return home && active ? <WinterToggle /> : null;
+  return active ? <WinterToggle /> : null;
 }
 
 function WinterSky() {
+  const pathname = usePathname();
   const canvas = useRef<HTMLCanvasElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    if (canvas.current) return snowfall(canvas.current, resolvedTheme === "dark");
-  }, [resolvedTheme]);
+    if (canvas.current && layer.current) {
+      return snowfall(canvas.current, layer.current, resolvedTheme === "dark");
+    }
+  }, [resolvedTheme, pathname]);
 
-  useEffect(() => {
-    const cards = document.querySelectorAll(".fieldnotes article, .project-link");
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add("snow-settled");
-        observer.unobserve(target);
-      }
-    });
-    cards.forEach(card => observer.observe(card));
-    return () => {
-      observer.disconnect();
-      cards.forEach(card => card.classList.remove("snow-settled"));
-    };
-  }, []);
-
-  return <canvas className="winter-sky" ref={canvas} aria-hidden="true" />;
+  return (
+    <>
+      <canvas className="winter-sky" ref={canvas} aria-hidden="true" />
+      <div className="winter-powder" ref={layer} aria-hidden="true" />
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs>
+          <linearGradient id="winter-powder-fill" x2="0" y2="1">
+            <stop stopColor="#fff" />
+            <stop offset=".52" stopColor="#f8fcff" />
+            <stop offset="1" stopColor="#b6dcf6" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </>
+  );
 }
 
 function WinterToggle() {
