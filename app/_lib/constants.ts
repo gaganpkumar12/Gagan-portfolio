@@ -72,6 +72,9 @@ type CaseStudy = {
   category: string;
   premise: string;
   summary: string;
+  problem: { title: string; description: string };
+  decision: { title: string; description: string };
+  pilot: string;
   stack: string[];
   metric: Fact;
   demo: {
@@ -103,9 +106,17 @@ export const labProjects: Project[] = [
     title: "Settlement Reconciliation",
     category: "Payments infrastructure",
     theme: "ledger",
-    premise: "Where did the missing dollar go?",
-    summary:
-      "A settlement ledger that traces bank deposits back to the original evidence and keeps the books balanced through late receipts, duplicate deliveries, and worker crashes.",
+    premise: "Is a dollar missing from the payout, or is it still on the way?",
+    summary: "A payout came up $1 short. My ledger shows which bank receipt closed the gap and why yesterday’s report still shows a difference.",
+    problem: {
+      title: "The bank shows $76 of an expected $77",
+      description: "A merchant collects $100, refunds $20 and pays $3 in fees. The bank shows two deposits of $50 and $26. At close, finance needs to explain the missing dollar and decide whether to chase the payment processor.",
+    },
+    decision: {
+      title: "Keep both versions of the answer",
+      description: "When the final dollar arrives, I record it as a new entry. Finance can still see why yesterday’s report showed a shortfall and which receipt closed it today. If the bank sends that receipt twice, the balance stays at $77.",
+    },
+    pilot: "I’d measure the value and age of unexplained balances at each daily close and time how long analysts spend tracing each exception.",
     stack: ["Java 21", "PostgreSQL", "Kafka"],
     metric: { value: "100,000", label: "deliveries checked against a SQL oracle" },
     demo: {
@@ -143,18 +154,26 @@ export const labProjects: Project[] = [
     title: "Rust Inference Gateway",
     category: "AI infrastructure",
     theme: "gateway",
-    premise: "Who pays when inference times out?",
-    summary:
-      "A multi-tenant gateway that enforces inference budgets and concurrency across replicas and settles an unresolved provider charge after a crash.",
+    premise: "Can a timeout let two AI requests spend the same credits?",
+    summary: "When an AI call times out, my gateway keeps the estimated charge on hold across restarts so another request can’t spend the same credits.",
+    problem: {
+      title: "A timeout leaves the bill uncertain",
+      description: "A team has 60 credits. One request reserves 36, then times out. The provider may still bill for it. If another server releases the hold too soon, a second request for 31 credits could push the team over budget.",
+    },
+    decision: {
+      title: "Keep the hold until usage is known",
+      description: "After a crash, the replacement gateway sees just 24 credits available and rejects the new request. When the provider confirms 28 credits of usage, the gateway releases eight. The second request can now retry against a balance of 32. The trade-off is a delay for legitimate work.",
+    },
+    pilot: "I’d track spending above each team’s limit alongside the time it takes to resolve uncertain charges and the number of requests blocked during those holds.",
     stack: ["Rust", "Axum", "DynamoDB"],
-    metric: { value: "2 of 100", label: "racing calls funded and dispatched" },
+    metric: { value: "2 of 100", label: "simultaneous requests admitted within budget" },
     demo: {
       name: "Gateway Lab",
       path: "/demos/gateway-lab/index.html",
       mode: "Recorded drills",
       description: "Replay the 100-caller race, inspect ledger snapshots during timeout recovery, or compare the equal-capacity trials.",
       highlights: [
-        { value: "98", label: "callers left unfunded in the race" },
+        { value: "98", label: "requests blocked before reaching the provider" },
         { value: "1", label: "canonical result after the retry drill" },
       ],
     },
@@ -168,7 +187,7 @@ export const labProjects: Project[] = [
       },
       {
         title: "Settle a late charge once",
-        description: "After a timeout and process kill, the replacement saw 28 credits held and one occupied slot. Two copies of trusted evidence produced one 16-credit charge, one canonical result, and zero occupied slots.",
+        description: "After a timeout and restart, retrying the same request kept it pending with only one call to the provider. Replaying the usage report twice led to one 28-credit charge and released the occupied slot.",
       },
     ],
     scope: "The recovery drill used the Rust gateway, reconciler, DynamoDB Local, and loopback simulations of Bedrock and CloudWatch. Live AWS validation remains pending.",
@@ -179,16 +198,24 @@ export const labProjects: Project[] = [
     title: "Kubernetes Release Controller",
     category: "Progressive delivery",
     theme: "release",
-    premise: "Both return 200. One fulfills the order.",
-    summary:
-      "A canary release controller that checks durable business completion and restores stable traffic when a candidate accepts orders it fails to fulfill.",
+    premise: "What if checkout says “confirmed” but the order never reaches fulfillment?",
+    summary: "Checkout returned HTTP 200 while orders went unfulfilled. My controller detected the missing records and rolled back the release.",
+    problem: {
+      title: "Checkout looks healthy to monitoring",
+      description: "The release team sends 5% of traffic to a new version. Both versions return HTTP 200, so a dashboard of successful requests looks healthy. Customers on the new version get a confirmation, yet their orders never reach the next step.",
+    },
+    decision: {
+      title: "Follow each test order past checkout",
+      description: "I send test orders to both versions and check for a saved fulfillment record tied to the version that handled each order. A clear failure sends traffic back to the stable version. Too few observations pause the rollout so a quiet period cannot count as a pass.",
+    },
+    pilot: "I’d track the share of accepted orders missing a fulfillment record by the promised time, how many customers were affected before rollback and how long repairs took.",
     stack: ["Java 21", "Spring Boot", "Kubernetes", "Argo Rollouts"],
     metric: { value: "18.6 s", label: "from gate decision to stable-only traffic" },
     demo: {
       name: "rollout.dev",
       path: "/demos/rollout/index.html",
       mode: "Saved release evidence",
-      description: "Compare durable fulfillment across revisions, then search the gate decisions or switch to the capacity hold.",
+      description: "Explore the original rollback and the early rollout that paused at 5% for lack of samples. The later successful rollout is documented below.",
       highlights: [
         { value: "130 / 130", label: "stable probes fulfilled" },
         { value: "0 / 130", label: "candidate probes fulfilled" },
@@ -206,8 +233,16 @@ export const labProjects: Project[] = [
         title: "Roll back and repair",
         description: "Traefik restored 100% stable traffic 18.6 seconds after the gate decision. The Git revert converged, and sending the same repair request twice produced one durable fulfillment.",
       },
+      {
+        title: "Promote a healthy release",
+        description: "A later K3s run passed nine evaluation windows and progressed from 5% to 25% to 100%. Of 133,085 orders offered, the load generator dropped 14,676 before dispatch. All 118,409 dispatched orders completed within 15 seconds.",
+      },
+      {
+        title: "Recover from network faults",
+        description: "In separate drills on kind and K3s, I tested DNS failure, socket exhaustion, packet loss and endpoint removal. Each of 24 recovery orders produced exactly one fulfillment record in PostgreSQL.",
+      },
     ],
-    scope: "The live rollback ran in a local Kubernetes lab. The healthy rollout held at 5% under the standard policy because sample counts fell short. Healthy promotion through 25% and 100% remains unverified.",
+    scope: "These were local, single-node tests with synthetic orders. The healthy rollout used identical application code in two distinct images to test the release process. The network drills ran independently of the release gate.",
   },
 ];
 
@@ -216,8 +251,17 @@ export const dispute: FieldNote = {
   title: "Payment Dispute Operations",
   category: "Payment infrastructure",
   theme: "dispute",
-  premise: "What happens when a worker crashes after the processor accepts a dispute response?",
-  summary: "I built a Spring Boot service that freezes the evidence a reviewer approved and recovers the processor’s receipt if a worker loses it. That keeps a retry from submitting the response twice.",
+  premise: "How can a merchant prove a dispute response arrived on time?",
+  summary: "A worker crashed after the processor accepted a dispute response. My service recovered the original receipt without submitting the evidence twice.",
+  problem: {
+    title: "A delivery dispute is about to expire",
+    description: "A customer says an order never arrived. The merchant’s dispute specialist needs the order, payment, delivery record and latest refund status. A refund can arrive mid-review, and a lost connection can leave the specialist unsure whether the response went through.",
+  },
+  decision: {
+    title: "Make the first receipt recoverable",
+    description: "I check that the facts are current at approval, then freeze the packet and give it a submission key. If the processor accepts it and the worker crashes, a retry with the same key retrieves the first receipt. That receipt shows when the processor accepted the response. The issuer still decides the dispute.",
+  },
+  pilot: "I’d track the share of responses with a processor receipt dated before the deadline, then review late cases for stale evidence or failed submissions.",
   stack: ["Java 21", "Spring Boot", "PostgreSQL", "Testcontainers"],
   metric: { value: "1", label: "submission accepted by the simulated processor" },
   demo: {
@@ -244,8 +288,17 @@ export const restore: FieldNote = {
   title: "Single-Tenant Backup and Restore",
   category: "Data recovery",
   theme: "restore",
-  premise: "Can one tenant recover a deleted project while another keeps editing a project with the same ID?",
-  summary: "I built a Rust snapshot tool and a Spring Boot service that lets an operator preview conflicts and restore selected records. The demo recovered a project, task and comment while preserving newer edits.",
+  premise: "Can one customer recover a project while everyone else keeps working?",
+  summary: "Support can restore one customer’s deleted project and selected comments while another customer keeps editing a project with the same ID.",
+  problem: {
+    title: "One team needs yesterday’s project",
+    description: "An agency deletes a project along with its tasks and comments. Rolling the shared database back to yesterday would erase work across every account. Even a lookup by project ID can reach the wrong customer if two accounts use the same ID.",
+  },
+  decision: {
+    title: "Let support preview exactly what changes",
+    description: "I scope every lookup to the customer and show a side-by-side preview before any write. Support can bring back the project, a task and one comment, leaving the other comment deleted. If someone edits a selected record meanwhile, the restore stops for a fresh review.",
+  },
+  pilot: "I’d time each request from the first support ticket to customer confirmation and audit every change outside the selected records.",
   stack: ["Spring Boot", "PostgreSQL", "Rust"],
   metric: { value: "135", label: "concurrent writes by tenant B in one CI run" },
   demo: {
@@ -272,8 +325,17 @@ export const invoice: FieldNote = {
   title: "Purchase Order and Invoice Review",
   category: "Document processing",
   theme: "invoice",
-  premise: "The invoice billed eight units. The receipt showed three. Where did the mismatch come from?",
-  summary: "I built a review workbench that connects each discrepancy to the exact line on a scanned invoice. Reviewers can inspect the source, distinguish unreadable fields from billing errors and record a decision.",
+  premise: "Should accounts payable approve an $80 invoice when only $30 of goods arrived?",
+  summary: "Eight units billed, three received. My review tool flags the $50 difference and takes the reviewer straight to the line on the scanned invoice.",
+  problem: {
+    title: "The arithmetic checks out",
+    description: "A supplier bills eight units at $10 each. The warehouse recorded only three. An accounts payable reviewer needs to investigate the $50 difference before approving the invoice. A split shipment could explain the gap.",
+  },
+  decision: {
+    title: "Show the reviewer what the system read",
+    description: "I link each finding to the exact text on the scan. A quantity mismatch points to the billed line. If the total is unreadable, the tool leaves it blank and asks for a manual check. A person decides whether to approve the invoice, and the tool never sends a payment.",
+  },
+  pilot: "I’d compare review time per invoice with the manual process, count confirmed discrepancies and sample cleared invoices for missed issues. I’d also track false alarms.",
   stack: ["Python", "PostgreSQL", "Tesseract", "TF-IDF", "Pydantic", "Flask"],
   metric: { value: "7/7", label: "labeled findings detected across eight synthetic invoices" },
   demo: {

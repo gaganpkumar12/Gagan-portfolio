@@ -19,7 +19,7 @@ function StudyCopy({ project }: { project: FieldNote }) {
     <div className="project-copy">
       <p className="eyebrow">{project.category}</p>
       <h3>{project.title}</h3>
-      <p className="project-premise">{project.premise}</p>
+      <p className="project-premise">{project.summary}</p>
       <ul className="tags" role="list" aria-label="Technologies">
         {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
       </ul>

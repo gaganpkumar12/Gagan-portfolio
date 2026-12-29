@@ -6,7 +6,7 @@ A dispute worker crashed after the processor accepted its response. Its replacem
 
 ## The problem
 
-A dispute has a response deadline. Order details, proof of delivery, payment status and refunds arrive separately. An operator can review a packet just as a refund changes. Later, a worker can lose its connection after the processor has already accepted the response. Both moments leave room for a costly mistake.
+A customer says an order never arrived. The merchant’s dispute specialist needs the order, payment, delivery record and latest refund status. A refund can arrive mid-review, and a lost connection can leave the specialist unsure whether the response went through.
 
 ## What I built
 
@@ -37,3 +37,7 @@ Three deliveries of one dispute produced one case. The audit recorded OPEN → Q
 ## Limits
 
 The processor and API share a local server and database. The result depends on a processor that durably associates a key and packet with a receipt. A real integration would need that contract, authenticated events and reviewers, and restricted access to evidence. This demo measures recovery correctness for the injected crash.
+
+## What I’d measure in a pilot
+
+I’d track the share of responses with a processor receipt dated before the deadline, then review late cases for stale evidence or failed submissions.

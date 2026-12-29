@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: RouteProps) {
             </div>
           </div>
           <aside className="project-proof" aria-label="Verified outcomes">
-            {!isLab && <p className="eyebrow">Synthetic demo results</p>}
+            <p className="eyebrow">{isLab ? "Local lab results" : "Synthetic demo results"}</p>
             <dl className="project-proof-lead">
               <dt>{project.metric.label}</dt>
               <dd>{project.metric.value}</dd>
@@ -79,6 +79,19 @@ export default async function ProjectPage({ params }: RouteProps) {
             </dl>
           </aside>
         </header>
+
+        <div className="case-story">
+          <section>
+            <p className="eyebrow">The problem</p>
+            <h2>{project.problem.title}</h2>
+            <p>{project.problem.description}</p>
+          </section>
+          <section>
+            <p className="eyebrow">The design decision</p>
+            <h2>{project.decision.title}</h2>
+            <p>{project.decision.description}</p>
+          </section>
+        </div>
 
         <section className="project-demo" id="demo" aria-labelledby="demo-title">
           <div className="project-demo-intro">
@@ -133,6 +146,10 @@ export default async function ProjectPage({ params }: RouteProps) {
             ))}
           </ul>
           <p className="case-scope">{project.scope}</p>
+        </section>
+        <section className="case-pilot">
+          <h2>What I’d measure in a pilot</h2>
+          <p>{project.pilot}</p>
         </section>
         <nav className="case-next" aria-label="Next project">
           <Link className="text-link" href={`/work/${nextProject.id}`}>

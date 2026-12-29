@@ -52,6 +52,28 @@
 .project-proof-details div { padding: clamp(14px, 2.5vw, 24px); }
 .project-proof-details div + div { border-left: 1px solid #ffffff26; }
 
+.case-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 60px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 4vw, 44px);
+}
+.case-story .eyebrow { color: var(--accent); margin-bottom: 10px; }
+.case-story h2, .case-pilot h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  letter-spacing: -.045em;
+  line-height: 1.14;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+.case-story p:last-child, .case-pilot p { color: var(--muted); max-width: 72ch; }
+.case-pilot {
+  background: color-mix(in srgb, var(--accent) 7%, var(--paper));
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 14px;
+  margin-bottom: 32px;
+}
 .project-demo { margin-bottom: clamp(25px, 4vw, 46px); }
 .project-demo-intro {
   display: flex;
@@ -74,6 +96,7 @@
 }
 
 @media (max-width: 780px) {
+  .case-story { grid-template-columns: 1fr; }
   .project-demo-frame { height: clamp(465px, 73svh, 650px); }
 }
 

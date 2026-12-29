@@ -6,7 +6,7 @@ An invoice billed eight units. The receipt showed three. I built a review screen
 
 ## The problem
 
-A legible invoice can still bill for goods that never arrived. A faint total creates the opposite problem. A reviewer needs to know whether the system found a mismatch or simply could not read a value, and where to look on the original document.
+A supplier bills eight units at $10 each. The warehouse recorded only three. An accounts payable reviewer needs to investigate the $50 difference before approving the invoice. A split shipment could explain the gap.
 
 ## What I built
 
@@ -35,3 +35,7 @@ Across the eight documents, the rules caught all seven labeled findings with zer
 The corpus contains English headers, whole-unit merchandise and two-decimal currencies. Eight synthetic invoices across two layouts do not establish accuracy on other suppliers’ scans. Taxes, discounts and receipts allocated across several invoices would need further modeling and evaluation. The workbench records decisions. Payment execution is outside its scope.
 
 [Reference evaluation report](https://gaganpkumar.me/fieldnotes/assets/reference-report.json)
+
+## What I’d measure in a pilot
+
+I’d compare review time per invoice with the manual process, count confirmed discrepancies and sample cleared invoices for missed issues. I’d also track false alarms.
