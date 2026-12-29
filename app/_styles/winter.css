@@ -1,0 +1,223 @@
+.winter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  font: 750 .8rem var(--font-body);
+  background: transparent;
+}
+.winter-toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  color: var(--accent);
+}
+.winter-toggle:hover { border-color: var(--accent); }
+.winter-toggle svg { transition: transform .45s ease; }
+.winter-toggle:hover svg { transform: rotate(60deg); }
+
+@media (min-width: 781px) and (max-width: 960px) {
+  .winter-toggle { width: 34px; padding: 0; }
+  .winter-toggle span { display: none; }
+}
+@media (max-width: 780px) {
+  .header-actions:has(.winter-toggle) { gap: 2px; }
+}
+@media (max-width: 435px) {
+  .header-inner:has(.winter-toggle) .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The canvas is mounted only on the homepage during the winter event. */
+:root:has(.winter-sky) {
+  --paper: #f3f8fc;
+  --surface: #fff;
+  --ink: #12263a;
+  --line: #cadcea;
+  --muted: #425c72;
+  --hero-accent: #24608b;
+  --accent: #1b638c;
+  --signal: #9ce1fc;
+  --sky-glow: #cde7fa;
+  --sky-light: #fff;
+}
+:root.dark:has(.winter-sky) {
+  --paper: #0c1828;
+  --surface: #15273a;
+  --ink: #f2f9ff;
+  --line: #30475f;
+  --muted: #b7cde2;
+  --hero-accent: #addcff;
+  --accent: #8cd5ff;
+  --sky-glow: #163858;
+  --sky-light: #0d1c30;
+}
+
+body:has(.winter-sky) {
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse 53% 74% at 0% 36%, var(--sky-glow), transparent),
+    radial-gradient(ellipse 46% 68% at 99% 64%, var(--sky-glow), transparent),
+    linear-gradient(var(--sky-light), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% min(110svh, 76rem);
+}
+.winter-sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body:has(.winter-sky) :is(.brand-mark, .footer-panel, .toolkit-card-backend) {
+  background: #142c43;
+  color: #f2f9ff;
+}
+body:has(.winter-sky) .toolkit-card-backend {
+  --muted: #bfd7ed;
+  --line: #3d5770;
+  --toolkit-fill: #cceaff;
+  --toolkit-skill-ink: #142c43;
+}
+body:has(.winter-sky) .hero-specialty { color: var(--hero-accent); }
+body:has(.winter-sky) .hero-hanger { --hanger-glow: #69bcf7; }
+@media (max-width: 780px) {
+  body:has(.winter-sky) .hero-hanger { bottom: calc(-1 * (var(--hanger-link-size) + 15px)); }
+}
+@media (max-width: 365px) {
+  body:has(.winter-sky) .orbit-portrait img {
+    width: 97cqi;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(#000 82%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+body:has(.winter-sky) .hero::before,
+body:has(.winter-sky) .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  right: 5%;
+  width: clamp(86px, 12cqi, 156px);
+  aspect-ratio: 1.1;
+  background: url("/imgs/winter/burst.svg") center / contain no-repeat;
+  opacity: .75;
+  animation: winter-spark 8s ease-in-out infinite;
+  pointer-events: none;
+}
+body:has(.winter-sky) .hero::before {
+  width: clamp(60px, 8.5cqi, 112px);
+  top: 10%;
+  left: 8%;
+  rotate: -25deg;
+  animation-delay: -3.5s;
+}
+@keyframes winter-spark {
+  0%, 100% { opacity: .45; transform: scale(.9); }
+  18% { opacity: .88; transform: scale(1); }
+  65% { opacity: .48; transform: scale(1.04); }
+}
+@media (max-width: 930px) {
+  body:has(.winter-sky) .hero::before,
+  body:has(.winter-sky) .hero::after { top: 1%; width: 55px; }
+}
+@media (max-width: 390px) {
+  body:has(.winter-sky) .hero::before,
+  body:has(.winter-sky) .hero::after { top: 1.8%; width: 40px; }
+}
+
+/* Attach each drift to its moving surface, including the swinging links. */
+body:has(.winter-sky) .project-link { position: relative; }
+body:has(.winter-sky) :where(.orbit-feature, .hero-social-link, .project-link, .fieldnotes article)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 1px;
+  right: 1px;
+  height: 24px;
+  bottom: calc(100% - 9px);
+  background: url("/imgs/winter/drift.svg") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #3979b040);
+  transform-origin: center 80%;
+  animation: gather-snow 12s ease-out both;
+}
+body:has(.winter-sky) .hero-social-link::after {
+  background-image: url("/imgs/winter/cap.svg");
+  height: 18px;
+  bottom: calc(100% - 7px);
+  left: -4px;
+  right: -4px;
+  animation-duration: 8s;
+}
+body:has(.winter-sky) :is(.hero-hanger-linkedin .hero-social-link, .orbit-feature-restore, .fieldnotes article:nth-child(2), .project-grid li:nth-child(2) .project-link)::after {
+  scale: -1 1;
+  animation-delay: .65s;
+}
+body:has(.winter-sky) :where(.fieldnotes article, .project-link)::after {
+  height: 26px;
+  bottom: calc(100% - 10px);
+  animation-play-state: paused;
+}
+body:has(.winter-sky) :is(.fieldnotes article, .project-link).snow-settled::after {
+  animation-play-state: running;
+}
+body:has(.winter-sky) .featured-study::after {
+  background-size: 36% 100%, 65% 86%;
+  background-position: left bottom, right bottom;
+  background-image: url("/imgs/winter/drift.svg"), url("/imgs/winter/ridge.svg");
+}
+@keyframes gather-snow {
+  from { transform: scaleY(.63); }
+  35% { transform: scaleY(.85); }
+  to { transform: scaleY(1); }
+}
+
+body:has(.winter-sky) :is(.orbit-feature-restore, .fieldnotes article:nth-child(3), .project-grid li:nth-child(2) .project-link)::after {
+  background-image: url("/imgs/winter/ridge.svg");
+}
+body:has(.winter-sky) :is(.project-grid li:last-child .project-link, .fieldnotes article:nth-child(2))::after {
+  background-size: 74% 100%, 28% 70%;
+  background-position: right bottom, left bottom;
+  background-image: url("/imgs/winter/ridge.svg"), url("/imgs/winter/drift.svg");
+}
+
+/* A small spray of loose powder falls from the outside edge on contact. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.winter-sky) :is(.project-link, .fieldnotes article, .hero-social-link, .orbit-feature):is(:hover, :focus-within)::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    top: 0;
+    left: 3px;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    border: 0;
+    box-shadow: -5px 6px 0 -1px #b3dcfa, 5px -6px 0 -1px white, 2px 11px 0 -1px white, -8px -3px 0 -1px #d6f1ff;
+    animation: shake-powder .75s ease-in both;
+  }
+}
+@keyframes shake-powder {
+  from { opacity: 0; transform: translate(0, -4px); }
+  15% { opacity: 1; transform: translate(-6px, -8px); }
+  to { opacity: 0; transform: translate(-16px, 45px) rotate(65deg); }
+}
+@media print {
+  .winter-sky, .winter-toggle { display: none; }
+}

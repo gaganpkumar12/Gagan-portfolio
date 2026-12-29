@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../_lib/constants";
 import ThemeToggle from "./ThemeToggle";
+import WinterMode from "./WinterMode";
 
 export default function SiteHeader() {
   return (
@@ -18,6 +19,7 @@ export default function SiteHeader() {
           <Link href="/#contact">Contact</Link>
         </nav>
         <div className="header-actions">
+          <WinterMode />
           <ThemeToggle />
           <a className="header-resume" href={profile.resume}>Résumé <ArrowUpRight size={15} /></a>
         </div>
