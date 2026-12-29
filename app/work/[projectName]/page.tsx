@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectResults from "./ProjectResults";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Github } from "lucide-react";
@@ -92,6 +93,8 @@ export default async function ProjectPage({ params }: RouteProps) {
             <p>{project.decision.description}</p>
           </section>
         </div>
+
+        <ProjectResults theme={project.theme} />
 
         <section className="project-demo" id="demo" aria-labelledby="demo-title">
           <div className="project-demo-intro">
